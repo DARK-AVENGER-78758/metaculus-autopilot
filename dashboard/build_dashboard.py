@@ -150,7 +150,8 @@ def main() -> None:
                 "won": row["won"],
                 "per_bet": round(row["per_bet"], 4),
                 "earned": row["earned"],
-                "in_profit": row["coins"] > 1.01 * wallet.START and row["closed"] >= wallet.LEARN_BETS,
+                # Only a statistically clear gain counts: a few coins up on a few bets is luck, not profit.
+                "in_profit": row["earned"] and row["coins"] > wallet.START,
                 "course": course(row),
             }
             for name, row in sorted(standings.items(), key=lambda kv: -kv[1]["coins"])
@@ -159,6 +160,7 @@ def main() -> None:
             {"date": d["date"], "bets": d.get("bets", 0), "closed": d.get("closed", 0), "start": d.get("start", False)}
             for d in daily
         ],
+        "trader": {"name": wallet.TRADER, "plan": wallet.plan(trades, outcomes), "bets": wallet.EARN_BETS, "t": wallet.TRADER_T},
         "trade_stats": trade_stats,
         "trades": recent_trades,
         "runs": runs,

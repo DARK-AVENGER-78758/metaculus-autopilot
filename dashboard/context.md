@@ -29,13 +29,21 @@ rules (fixed 2% stake, live prices, no trade after the result was known). A "sel
 wallet learns, per kind of market, which rule has made coins and follows it. The goal set by
 the owner is to turn 1,000 fake coins into 5,000 by winning bets only.
 
+Since 1 Dec 2026 an eleventh wallet, the **Trader**, is the one meant to stand on its own with
+nobody (Claude included) involved. It bets only with a rule whose record is proven (40+ closed
+bets, a gain per bet 3+ standard errors above zero, ahead in both halves of its record), and
+only on markets still open. With no proven rule it keeps its coins: its worst case is staying
+at 1,000. The other ten wallets are its research lab. No setting can force a profit; the
+Trader can only bet on one once the evidence shows it.
+
 ## What the evidence says so far
 
-- The bot's forecasts are less accurate than the market price (roughly high-60s% against
-  low-80s% on resolved markets).
+- After 10 live days (630 closed bets): the bot right 74% against the market price's 80%;
+  all wallets together −1,572 of 10,000 coins; backing the bot loses clearly (t −4.1);
+  only the favourite-buying rules are slightly up (+3%, t +1.4 and +0.8: not yet proof).
 - Betting on the bot's forecasts lost money across 746 past questions and the first live week.
-- "In profit" on the Wallets tab means a wallet is more than 1% above 1,000 coins on at least
-  10 closed bets. A wallet needs about 40 closed bets before a result means more than luck.
+- "In profit" on the Wallets tab means a statistically clear gain: 40+ closed bets and a
+  margin of 2.5+. A few coins up on a few bets is luck.
 - No profit has been shown. With ten wallets running, one being ahead early is more likely
   luck than skill, so a lead is only believed once it holds past 40 bets.
 

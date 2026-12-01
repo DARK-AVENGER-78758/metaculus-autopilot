@@ -333,6 +333,16 @@ def _lessons(learned: dict | None) -> list[str]:
     ] or ["- Nothing yet: no practice bet has closed since the wallets last started."]
 
 
+def _trader(trusted: dict[str, str]) -> str:
+    """What the stand-alone Trader wallet bets with now, from `wallet.plan`."""
+    if not trusted:
+        return (f"**{wallet.TRADER}:** keeps its coins. No rule has a proven record yet ({wallet.EARN_BETS}+ closed bets, a margin of "
+                f"{wallet.TRADER_T:.0f}+, ahead in both halves), so betting would only pay fees on luck.")
+    return f"**{wallet.TRADER}:** bets " + "; ".join(
+        f"with \"{rule}\" on {'every kind of market' if kind == '*' else kind + ' markets'}" for kind, rule in sorted(trusted.items())
+    ) + ", the only proven records. Elsewhere it keeps its coins."
+
+
 def closed_on(day: str, trades: list[dict], ledger: list[dict]) -> list[tuple[str, float]]:
     """Every practice bet that closed on a day, by sale or because its market resolved: (wallet, gain per coin staked)."""
     settled = {row["id"]: ((row.get("run") or row["settled_at"])[:10], row["outcome"]) for row in ledger if "outcome" in row}
@@ -418,6 +428,7 @@ def assess(now: datetime, ledger: list[dict], trades: list[dict], wallets: dict,
         bot, price = bench.score(graded), bench.score(graded, "crowd")
         lines += ["", f"**Forecasts:** {len(graded)} watched markets resolved. The bot was right on {bot['accuracy']:.0%}, the market price on {price['accuracy']:.0%}."]
     lines += ["", "**What the bot has taught itself** (which rule the self-trained wallet follows on each kind of market):", *_lessons(learned)]
+    lines += ["", _trader(wallet.plan(trades, {row["id"]: row["outcome"] for row in ledger if "outcome" in row}))]
     lines += ["", f"**Referee:** {len(trades)} practice trades replayed, " + (f"{len(broken)} broke a rule (listed in the scorecard)." if broken else "none broke a rule.")]
     lines += ["", record(ledger), "No real money is involved. The full scorecard is in `scorecard.md`."]
     return {"date": day, "bets": len(bought), "closed": len(closed), "coins": coins, "near": wanted}, "\n".join(lines) + "\n"
@@ -425,7 +436,7 @@ def assess(now: datetime, ledger: list[dict], trades: list[dict], wallets: dict,
 
 def scorecard(
     ledger: list[dict], problems: list[str], wallets: dict | None = None, held: list[dict] = (), trades: list[dict] = (),
-    broken: list[str] = (), checked: int = 0, learned: dict | None = None,
+    broken: list[str] = (), checked: int = 0, learned: dict | None = None, trusted: dict | None = None,
 ) -> str:
     graded, first = _graded(ledger), _first_forecasts(ledger)
     settled = {row["id"] for row in graded}
@@ -490,7 +501,8 @@ def scorecard(
             "",
         ]
         lines += _lessons(learned)
-        cents = lambda price: "not quoted" if price is None else f"{price * 100:.0f}¢"  # noqa: E731
+        lines += ["", _trader(trusted or {})]
+        cents =lambda price: "not quoted" if price is None else f"{price * 100:.0f}¢"  # noqa: E731
         if held:
             lines += ["", "### Open practice positions", "", "| Rule | Side | Paid | Sells for now | Gain | Market |", "|---|---|---|---|---|---|"]
             lines += [
@@ -568,7 +580,7 @@ def watch(bot: autopilot.Autopilot, tell: bool) -> tuple[list, list[str]]:
         outcomes = {row["id"]: row["outcome"] for row in ledger if "outcome" in row}
         learned = wallet.lessons(log, outcomes)
         (PRIVATE / "scorecard.md").write_text(
-            scorecard(ledger, problems, wallets, held, log[-20:], broken, len(log), learned), encoding="utf-8"
+            scorecard(ledger, problems, wallets, held, log[-20:], broken, len(log), learned, wallet.plan(log, outcomes)), encoding="utf-8"
         )
         judged = assess(now, ledger, log, wallets, learned, broken)
         if judged:

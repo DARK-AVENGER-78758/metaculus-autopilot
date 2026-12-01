@@ -47,6 +47,11 @@ RULES_VERSION = 3
 LEARNER = "Follow the best"  # a fifth wallet that copies whichever fixed rule has done best so far
 LEARN_BETS = 10  # closed bets a rule needs before the learner will follow it
 SELF = "Self-trained"  # a wallet that learns, for each kind of market, which rule has made coins there, and follows it
+# Added 2026-12-01 with a fresh 1,000 coins: the one wallet meant to stand on its own. The two learners above follow
+# a rule after 10 closed bets and lost doing it (they chase luck). The Trader bets only with a rule whose record is
+# proven (see `proven`), on a market still open, and otherwise keeps its coins: with no proven rule it stays at START.
+TRADER = "Trader"
+TRADER_T = 3.0  # stricter than EARN_T: about 8 rules on about 6 kinds are compared, and some will look good by luck
 
 
 def _lean(edge: float, held: str | None) -> str | None:
@@ -123,7 +128,31 @@ RULES = {
 ONLY = {"Bot on price markets": "price"}  # a wallet that opens bets on one kind of market only
 
 
-WALLETS = [*RULES, LEARNER, SELF]
+WALLETS = [*RULES, LEARNER, SELF, TRADER]
+
+
+def proven(gains: list[float]) -> bool:
+    """A record good enough to bet real coins on: EARN_BETS closed bets, a margin of TRADER_T, and ahead in both its earlier and later half.
+
+    `gains` must be in the order the bets were made. The halves check that the edge did not come from one lucky stretch.
+    """
+    # ponytail: bets are treated as independent; markets on the same event move together, so cluster by event if this ever passes
+    half = len(gains) // 2
+    return len(gains) >= EARN_BETS and _margin(gains)[1] >= TRADER_T and min(statistics.mean(gains[:half]), statistics.mean(gains[half:])) > 0
+
+
+def plan(trades: list[dict], outcomes: dict) -> dict[str, str]:
+    """The rule the Trader uses on each kind of market, "*" meaning any kind: a rule with a proven record there, the clearest if several."""
+    gains: dict[tuple[str, str], list[float]] = {}
+    for name in RULES:
+        for bought, gain in sorted(_replay(name, trades, outcomes)[2], key=lambda pair: str(pair[0].get("at"))):
+            for kind in ("*", bought.get("kind")):
+                gains.setdefault((kind, name), []).append(gain)
+    best: dict[str, tuple[float, str]] = {}
+    for (kind, name), values in gains.items():
+        if kind and proven(values) and _margin(values)[1] > best.get(kind, (0.0, ""))[0]:
+            best[kind] = (_margin(values)[1], name)
+    return {kind: name for kind, (_, name) in best.items()}
 
 
 def leader(trades: list[dict], outcomes: dict) -> str | None:
@@ -243,6 +272,7 @@ def trade(markets: list[dict], trades: list[dict], outcomes: dict, at: str) -> l
     keep = lambda forecast, price, held=None, market=None: held  # noqa: E731  no rule to follow yet: hold, buy nothing
     live = {market["id"]: market for market in markets}
     learned = {kind: lesson["rule"] for kind, lesson in lessons(trades, outcomes).items() if lesson["follow"]}
+    trusted = plan(trades, outcomes)
     for name in WALLETS:
         coins, held, _ = book(name, trades, outcomes)
         worth = coins + sum(row["value"] for row in positions(trades, outcomes, live) if row["rule"] == name)
@@ -256,7 +286,8 @@ def trade(markets: list[dict], trades: list[dict], outcomes: dict, at: str) -> l
             mid = (bid + ask) / 2
             side = held[key]["side"] if key in held else None
             # Whose rule this wallet uses here: its own, the leader's, or the one its record has taught it for this kind.
-            source = {LEARNER: followed, SELF: learned.get(market.get("kind"))}.get(name, name)
+            proof = trusted.get(market.get("kind")) or trusted.get("*")
+            source = {LEARNER: followed, SELF: learned.get(market.get("kind")), TRADER: proof}.get(name, name)
             rule = RULES[source] if source else keep
             days = _days_left(market, at)
             want = rule(market["forecast"], mid, side, {**market, "days_left": days})
@@ -280,6 +311,7 @@ def trade(markets: list[dict], trades: list[dict], outcomes: dict, at: str) -> l
             stake, thin = round(STAKE * coins, 2), (market.get("liquidity") or MIN_LIQUIDITY) < MIN_LIQUIDITY
             buying = want and not side and worth < GOAL  # a wallet that has reached the goal opens nothing new
             buying = buying and days is not None and days <= MAX_DAYS  # coins must come back in time to be bet again
+            buying = buying and (name != TRADER or days > 0)  # 35 earlier bets went on markets past their close; the Trader takes none
             if buying and stake >= 1 and len(held) < MAX_OPEN and not thin and 0.01 <= buy_at(want, bid, ask) <= 0.99:
                 price = buy_at(want, bid, ask)
                 shares = round(stake / (price + fee(market, price)), 4)  # the stake covers the shares and the fee on them

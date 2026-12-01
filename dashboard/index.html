@@ -55,7 +55,9 @@
     <div class="row" id="stats"></div>
     <div class="card"><div id="chain" class="big">Checking the chain…</div><div class="note" id="runsnote"></div></div>
     <div class="card"><strong>Profit</strong><div id="profit" style="margin-top:6px"></div>
-      <div class="note">“In profit” means a wallet is more than 1% above its 1,000 starting coins on at least 10 closed bets. About 40 closed bets are needed before a result means more than luck. No real money is involved.</div></div>
+      <div class="note">“In profit” means a wallet is above its 1,000 starting coins with a statistically clear gain: 40+ closed bets and a gain per bet at least 2.5 standard errors above zero. A few coins up on a few bets is luck. No real money is involved.</div></div>
+    <div class="card"><strong>The Trader</strong><div id="trader" style="margin-top:6px"></div>
+      <div class="note">The one wallet meant to stand on its own. It bets only with a rule whose record is proven (40+ closed bets, a margin of 3+, ahead in both halves of its record) and only on markets still open. With no proven rule it keeps its coins, so its worst case is staying at 1,000, not losing.</div></div>
     <div class="card"><strong>What the bot has taught itself</strong><ul id="lessons" style="margin:8px 0 0"></ul></div>
   </section>
 
@@ -121,7 +123,12 @@ async function loadData() {
     ? anyProfit.map(w => `<span class="pill good">${w.name}: ${Math.round(w.coins).toLocaleString()} (${w.closed} closed)</span>`).join(" ")
     : `<span class="dim">No wallet is in profit yet.</span>`;
 
-  $("lessons").innerHTML = (d.lessons.length ? d.lessons : ["Nothing yet."]).map(l => `<li>${l}</li>`).join("");
+  const tr = d.trader, plan = tr ? Object.entries(tr.plan) : [];
+  $("trader").innerHTML = !tr ? `<span class="dim">Not built yet.</span>`
+    : plan.length ? "Bets " + plan.map(([k, r]) => `with <b>${r}</b> on ${k === "*" ? "every kind of market" : k + " markets"}`).join("; ")
+    : `<span class="dim">Keeping its coins: no rule has a proven record yet.</span>`;
+
+  $("lessons").innerHTML =(d.lessons.length ? d.lessons : ["Nothing yet."]).map(l => `<li>${l}</li>`).join("");
 
   $("walletTable").innerHTML =
     "<tr><th>Wallet</th><th>Coins</th><th>Open</th><th>Closed</th><th>Won</th><th>Gain/bet</th><th>Course to goal</th><th>In profit</th></tr>" +

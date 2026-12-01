@@ -886,6 +886,21 @@ def test_fake_coin_wallets_trade_at_live_prices_pay_fees_and_earn_a_say_only_by_
     ) if t["rule"] == wallet.SELF]
     assert [(t["id"], t["side"], t["kind"]) for t in taught] == [("m50", "yes", "price"), ("m52", "no", "sport")]  # backs the bot, fades the bot, skips
 
+    # The Trader: ten winning bets of ten are not proof, so it keeps its coins where the self-trained wallet bets.
+    assert wallet.plan(log, known) == {} and not [t for t in wallet.trade([market(53, 0.7, 0.48, 0.52, kind="price")], log, known, at(9)) if t["rule"] == wallet.TRADER]
+    def record_of(wins_first, wins_second):  # 40 closed "Back the bot" bets on price markets at 50 cents, in two halves of 20
+        bought = [
+            {"rule": "Back the bot", "id": f"p{n}", "action": "buy", "side": "yes", "price": 0.5, "coins": 10.0, "shares": 20.0,
+             "bid": 0.48, "ask": 0.5, "kind": "price", "at": at(n)}
+            for n in range(40)
+        ]
+        return bought, {f"p{n}": int(n % 20 < (wins_first if n < 20 else wins_second)) for n in range(40)}
+    assert wallet.plan(*record_of(16, 16)) == {"*": "Back the bot", "price": "Back the bot"}  # 80% won at even odds, in both halves
+    assert wallet.plan(*record_of(20, 9)) == {}  # strong overall, but the later half lost: one lucky stretch
+    good, results = record_of(16, 16)
+    bets = [t for t in wallet.trade([market(60, 0.7, 0.48, 0.52, kind="price"), market(61, 0.7, 0.48, 0.52, days=-0.1, kind="price")], good, results, at(41)) if t["rule"] == wallet.TRADER]
+    assert [(t["id"], t["side"]) for t in bets] == [("m60", "yes")]  # backs the bot as the proven rule does, never past a market's close
+
     # The goal is reached only by winning: a wallet at 5,000 opens nothing new, and its course is reported honestly.
     rich = [{"rule": "Back the bot", "id": "big", "action": "buy", "side": "yes", "price": 0.01, "coins": 50.0, "shares": 5000.0, "bid": 0.0, "ask": 0.01}]
     assert not [t for t in wallet.trade([market(98, 0.7, 0.48, 0.52)], rich, {"big": 1}, at(1)) if t["rule"] == "Back the bot"]
