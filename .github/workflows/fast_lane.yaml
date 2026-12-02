@@ -1,0 +1,68 @@
+name: Fast lane
+
+# The lab wallets' turn every three minutes (arbitrage, market maker, price and weather models):
+# see lab.py and fast.py. It reads public data only and places no real order. One run lasts
+# about five and a half hours and then starts the next; the market watch restarts it if it stops.
+# To stop it, cancel the running run or disable this workflow.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *" # a backstop: a run already going makes this one wait, then exit at once
+
+jobs:
+  fast:
+    concurrency:
+      group: fast-lane
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: write # to start the next run
+    steps:
+      - name: Skip if another fast-lane run is working
+        id: alone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          others=$(gh run list -R "$GITHUB_REPOSITORY" --workflow fast_lane.yaml --status in_progress --json databaseId \
+            --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID)] | length")
+          echo "go=$([ "$others" -eq 0 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.alone.outputs.go == 'yes'
+      - uses: actions/setup-python@v5
+        if: steps.alone.outputs.go == 'yes'
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        if: steps.alone.outputs.go == 'yes'
+        uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.13.1"
+      - name: Install dependencies
+        if: steps.alone.outputs.go == 'yes'
+        run: uv sync --locked
+      - name: Fetch the private notes
+        if: steps.alone.outputs.go == 'yes'
+        env:
+          ALERTS_KEY: ${{ secrets.ALERTS_KEY }}
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/alerts_key"
+          printf '%s\n' "$ALERTS_KEY" > "$RUNNER_TEMP/alerts_key"
+          echo "GIT_SSH_COMMAND=ssh -i $RUNNER_TEMP/alerts_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" >> "$GITHUB_ENV"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/alerts_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone -q "git@github.com:${{ github.repository_owner }}/market-alerts.git" private
+          git -C private config user.name "fast lane"
+          git -C private config user.email "fast-lane@users.noreply.github.com"
+      - name: Run the lab wallets
+        if: steps.alone.outputs.go == 'yes'
+        run: uv run python fast.py
+        env:
+          PRIVATE_DIR: private
+          FAST_MINUTES: "320"
+      - name: Start the next run
+        if: ${{ !cancelled() && steps.alone.outputs.go == 'yes' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fast_lane.yaml -R "$GITHUB_REPOSITORY"

@@ -128,7 +128,28 @@ RULES = {
 ONLY = {"Bot on price markets": "price"}  # a wallet that opens bets on one kind of market only
 
 
-WALLETS = [*RULES, LEARNER, SELF, TRADER]
+# Added 2026-12-02 with a fresh 1,000 coins each: wallets that bet without the bot's forecast, on what code can work
+# out (see lab.py). They trade in the fast lane, and their trades are kept in lab.jsonl.
+LAB = ("Arbitrage", "Market maker", "Price model", "Weather model")
+WALLETS = [*RULES, *LAB, LEARNER, SELF, TRADER]
+
+
+def read_trades(folder) -> list[dict]:
+    """Every practice trade in a private folder: the main lane's bets.jsonl and the fast lane's lab.jsonl, in time order."""
+    import json
+    from pathlib import Path
+
+    rows = []
+    for name in ("bets.jsonl", "lab.jsonl"):
+        path = Path(folder) / name
+        if path.exists():
+            rows += [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return sorted(rows, key=lambda row: str(row.get("at")))  # stable: one run's trades keep their order
+
+
+def market_of(key: str) -> str:
+    """The market a position is in. A wallet holding both sides of one market keeps the No side under "<market>#no"."""
+    return key.split("#")[0]
 
 
 def proven(gains: list[float]) -> bool:
@@ -144,7 +165,7 @@ def proven(gains: list[float]) -> bool:
 def plan(trades: list[dict], outcomes: dict) -> dict[str, str]:
     """The rule the Trader uses on each kind of market, "*" meaning any kind: a rule with a proven record there, the clearest if several."""
     gains: dict[tuple[str, str], list[float]] = {}
-    for name in RULES:
+    for name in (*RULES, *LAB):
         for bought, gain in sorted(_replay(name, trades, outcomes)[2], key=lambda pair: str(pair[0].get("at"))):
             for kind in ("*", bought.get("kind")):
                 gains.setdefault((kind, name), []).append(gain)
@@ -243,9 +264,9 @@ def _replay(rule: str, trades: list[dict], outcomes: dict) -> tuple[float, dict[
             bought = held.pop(trade["id"])
             coins += trade["coins"]
             closed.append((bought, trade["coins"] / bought["coins"] - 1))
-    for key in [key for key in held if key in outcomes]:
-        bought = held.pop(key)
-        paid_out = bought["shares"] * (outcomes[key] if bought["side"] == "yes" else 1 - outcomes[key])
+    for key in [key for key in held if market_of(key) in outcomes]:
+        bought, result = held.pop(key), outcomes[market_of(key)]
+        paid_out = bought["shares"] * (result if bought["side"] == "yes" else 1 - result)
         coins += paid_out
         closed.append((bought, paid_out / bought["coins"] - 1))
     return coins, held, closed
@@ -269,11 +290,12 @@ def trade(markets: list[dict], trades: list[dict], outcomes: dict, at: str) -> l
     """
     new = []
     followed = leader(trades, outcomes)
+    lab_mode = any(name in LAB for name in plan(trades, outcomes).values())  # then the Trader bets in the fast lane only
     keep = lambda forecast, price, held=None, market=None: held  # noqa: E731  no rule to follow yet: hold, buy nothing
     live = {market["id"]: market for market in markets}
     learned = {kind: lesson["rule"] for kind, lesson in lessons(trades, outcomes).items() if lesson["follow"]}
     trusted = plan(trades, outcomes)
-    for name in WALLETS:
+    for name in [name for name in WALLETS if name not in LAB]:
         coins, held, _ = book(name, trades, outcomes)
         worth = coins + sum(row["value"] for row in positions(trades, outcomes, live) if row["rule"] == name)
         for market in markets:
@@ -286,8 +308,8 @@ def trade(markets: list[dict], trades: list[dict], outcomes: dict, at: str) -> l
             mid = (bid + ask) / 2
             side = held[key]["side"] if key in held else None
             # Whose rule this wallet uses here: its own, the leader's, or the one its record has taught it for this kind.
-            proof = trusted.get(market.get("kind")) or trusted.get("*")
-            source = {LEARNER: followed, SELF: learned.get(market.get("kind")), TRADER: proof}.get(name, name)
+            proof = None if lab_mode else trusted.get(market.get("kind")) or trusted.get("*")
+            source ={LEARNER: followed, SELF: learned.get(market.get("kind")), TRADER: proof}.get(name, name)
             rule = RULES[source] if source else keep
             days = _days_left(market, at)
             want = rule(market["forecast"], mid, side, {**market, "days_left": days})
@@ -330,13 +352,13 @@ def positions(trades: list[dict], outcomes: dict, markets: dict[str, dict]) -> l
     rows = []
     for name in WALLETS:
         for key, bought in book(name, trades, outcomes)[1].items():
-            now = None  # unknown: valued at cost
-            if key in markets:
-                bid, ask = quotes(markets[key])
+            now, market = None, markets.get(market_of(key))  # unknown: valued at cost
+            if market:
+                bid, ask = quotes(market)
                 if ask - bid > MAX_SPREAD:  # no real bid to sell into: use the last shown price instead
-                    bid = ask = markets[key]["price"]
+                    bid = ask = market["price"]
                 now = sell_at(bought["side"], bid, ask)
-                now -= fee(markets[key], now)  # selling pays the fee too
+                now -= fee(market, now)  # selling pays the fee too
             value = bought["coins"] if now is None else bought["shares"] * now
             rows.append({**bought, "now": now, "value": value, "gain": value / bought["coins"] - 1})
     return rows
@@ -376,8 +398,8 @@ def audit(trades: list[dict], outcomes: dict, known_from: dict | None = None) ->
         while results and (until is None or _by(results[0][0], until)):
             _, key = results.pop(0)
             for name in WALLETS:
-                bought = held[name].pop(key, None)
-                if bought:
+                for position in [position for position in held[name] if market_of(position) == key]:
+                    bought = held[name].pop(position)
                     coins[name] += bought["shares"] * (outcomes[key] if bought["side"] == "yes" else 1 - outcomes[key])
 
     for number, trade in enumerate(trades, 1):
@@ -389,23 +411,29 @@ def audit(trades: list[dict], outcomes: dict, known_from: dict | None = None) ->
             continue
         if trade.get("rules", RULES_VERSION) != RULES_VERSION:
             flag(f"made under rules version {trade.get('rules')}, not {RULES_VERSION}")
-        if known_from and key in known_from and not _by(str(trade.get("at")), known_from[key]):
+        if known_from and market_of(str(key)) in known_from and not _by(str(trade.get("at")), known_from[market_of(str(key))]):
             flag("made after the market's result was known")
         bid, ask = trade["bid"], trade["ask"]
-        if ask - bid > MAX_SPREAD:
+        if ask - bid > MAX_SPREAD and trade.get("depth", 0.0) < trade["shares"]:  # a wide book is real if it held the shares bought
             flag("made with no real market to trade against")
         if trade["action"] == "buy":
             if key in held[name]:
                 flag("bought a market it already held")
-            if abs(trade["price"] - buy_at(trade["side"], bid, ask)) > 1e-9:
-                flag("not bought at the live asking price")
+            if trade.get("maker"):  # a resting order: filled only if the market then traded through its price
+                if not trade.get("through", 1.0) < trade["price"]:
+                    flag("counted as filled without the market trading through its price")
+                if abs(trade["fee"] + trade.get("rebate_rate", 0.0) * trade["shares"] * fee(trade, trade["price"])) > 0.01:
+                    flag("its maker rebate is not the market's published share of the fee")
+            else:
+                if abs(trade["price"] - buy_at(trade["side"], bid, ask)) > 1e-9:
+                    flag("not bought at the live asking price")
+                if abs(trade.get("fee", 0.0) - trade["shares"] * fee(trade, trade["price"])) > 0.01:
+                    flag("did not pay the market's published fee")
             if trade["coins"] > STAKE * coins[name] + 0.01:
                 flag(f"staked {trade['coins']:.2f} coins, more than {STAKE:.0%} of its {coins[name]:.2f} spare coins")
             if abs(trade["shares"] * trade["price"] + trade.get("fee", 0.0) - trade["coins"]) > 0.01:
                 flag("its shares, price, fee and coins do not add up")
-            if abs(trade.get("fee", 0.0) - trade["shares"] * fee(trade, trade["price"])) > 0.01:
-                flag("did not pay the market's published fee")
-            if len(held[name]) >= MAX_OPEN:
+            if len({bought.get("set") or market_of(position) for position, bought in held[name].items()} - {trade.get("set")}) >= MAX_OPEN:
                 flag(f"held more than {MAX_OPEN} positions")
             coins[name] -= trade["coins"]
             held[name][key] = trade

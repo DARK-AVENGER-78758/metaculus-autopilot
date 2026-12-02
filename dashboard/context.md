@@ -36,6 +36,23 @@ only on markets still open. With no proven rule it keeps its coins: its worst ca
 at 1,000. The other ten wallets are its research lab. No setting can force a profit; the
 Trader can only bet on one once the evidence shows it.
 
+Since 2 Dec 2026 a **fast lane** runs four more wallets every three minutes, none of which uses
+the bot's forecast (lab.py):
+
+- **Arbitrage** buys a set of shares only when it is sure to pay more than it costs after
+  fees, whatever happens: the No side of every outcome of a multi-outcome market, or two rungs
+  of a price ladder priced the wrong way round. It buys only the shares the order book holds.
+- **Market maker** posts buy orders inside the spread on both sides instead of paying the
+  asking price. An order counts as filled only when Polymarket's public trades or order book
+  show the market trading through its price. It pays no fee and earns the maker rebate;
+  liquidity rewards are not counted.
+- **Price model** prices crypto threshold markets from the coin's recent volatility (Coinbase).
+- **Weather model** prices daily highest-temperature markets from about 80 weather-model runs
+  (Open-Meteo) at the station each market settles on.
+
+The main lane now waits ten minutes between runs (was thirty), and markets closing within
+hours have their news checked on every run.
+
 ## What the evidence says so far
 
 - After 10 live days (630 closed bets): the bot right 74% against the market price's 80%;

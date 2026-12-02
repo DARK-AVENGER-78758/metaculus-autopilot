@@ -486,16 +486,18 @@ def pace(question: MetaculusQuestion, now: datetime) -> tuple[float, float, floa
 
     Returns hours between looks at its news, hours between two forecasts, and hours after
     which a forecast counts as stale. A question closing tomorrow is looked at every hour and
-    may be forecast again after 4 hours; one closing in months is looked at twice a day.
+    may be forecast again after 4 hours; one closing within hours is looked at on every run
+    (about every half hour) and may be forecast again after one; one closing in months is
+    looked at twice a day.
     """
     closes = _closes(question)
     if not closes:
         return 3.0, COOLDOWN_HOURS, STALE_DAYS * 24
     left = max(0.0, (closes - now).total_seconds() / 3600)
     return (
-        max(1.0, min(12.0, left / 24)),
-        max(2.0, min(COOLDOWN_HOURS, left / 6)),
-        max(6.0, min(STALE_DAYS * 24, left / 3)),
+        max(0.25, min(12.0, left / 24)),
+        max(1.0, min(COOLDOWN_HOURS, left / 6)),
+        max(3.0, min(STALE_DAYS * 24, left / 3)),
     )
 
 

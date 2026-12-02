@@ -46,7 +46,7 @@ def course(row: dict) -> str:
 
 
 def main() -> None:
-    trades, ledger = read_jsonl("bets.jsonl"), read_jsonl("ledger.jsonl")
+    trades, ledger = wallet.read_trades(PRIVATE), read_jsonl("ledger.jsonl")  # main lane and fast lane
     daily = read_jsonl("daily.jsonl")
     outcomes = {row["id"]: row["outcome"] for row in ledger if "outcome" in row}
     standings = wallet.standings(trades, outcomes, {})
@@ -79,7 +79,8 @@ def main() -> None:
         return (c - a).total_seconds() / 3600 if a and c else None
 
     buys = [t for t in trades if t.get("action") == "buy"]
-    rated = [(t, lead_hours(t.get("at"), closes_of.get(t["id"]))) for t in buys]
+    close_of = lambda t: closes_of.get(wallet.market_of(t["id"])) or t.get("closes")  # noqa: E731  lab trades carry their own
+    rated = [(t, lead_hours(t.get("at"), close_of(t))) for t in buys]
     with_lead = [lh for _, lh in rated if lh is not None]
     trade_stats = {
         "trades": len(trades),
@@ -91,13 +92,13 @@ def main() -> None:
         "avg_lead_hours": round(sum(lh for lh in with_lead if lh > 0) / max(1, sum(lh > 0 for lh in with_lead)), 1) if with_lead else None,
         "staked": round(sum(t.get("coins", 0) for t in buys), 1),
         "fees": round(sum(t.get("fee", 0) for t in trades), 2),
-        "resolved": sum(t["id"] in outcomes for t in buys),
-        "open_or_live": sum(t["id"] not in outcomes for t in buys),
+        "resolved": sum(wallet.market_of(t["id"]) in outcomes for t in buys),
+        "open_or_live": sum(wallet.market_of(t["id"]) not in outcomes for t in buys),
     }
 
     def describe_trade(t):
-        key, out = t["id"], outcomes.get(t["id"])
-        lh = lead_hours(t.get("at"), closes_of.get(key))
+        key, out = t["id"], outcomes.get(wallet.market_of(t["id"]))
+        lh = lead_hours(t.get("at"), close_of(t))
         shares = t.get("shares", 0)
         row = {
             "at": t.get("at"), "rule": t.get("rule"), "action": t.get("action"),
@@ -106,7 +107,7 @@ def main() -> None:
             "question": t.get("question"), "url": t.get("url"),
             "lead_hours": round(lh, 1) if lh is not None else None,
             "live": (lh > 0) if lh is not None else None,
-            "closes": closes_of.get(key),
+            "closes": close_of(t),
         }
         if t.get("action") == "sell":
             row["result"] = "sold early"

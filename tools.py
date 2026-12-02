@@ -190,6 +190,12 @@ def _market_rows(markets: list[dict], url: str | None = None) -> list[dict]:
             "fee_rate": _or_none(fees.get("rate")) or 0.0 if market.get("feesEnabled") else 0.0,
             "fee_exponent": _or_none(fees.get("exponent")) or 1.0,
             "min_shares": _or_none(market.get("orderMinSize")) or 0.0,
+            # For the lab wallets (lab.py): the share of a taker's fee a resting order earns, the order book's
+            # tokens and tick, the last trade, and the market's place in a multi-outcome event.
+            "rebate": _or_none(fees.get("rebateRate")) or 0.0,
+            "tokens": _listed(market.get("clobTokenIds")), "tick": _or_none(market.get("orderPriceMinTickSize")) or 0.01,
+            "last": _or_none(market.get("lastTradePrice")), "condition": market.get("conditionId"),
+            "group": market.get("groupItemTitle") or "", "volume": _or_none(market.get("volume24hr")) or 0.0,
         })
     return rows
 

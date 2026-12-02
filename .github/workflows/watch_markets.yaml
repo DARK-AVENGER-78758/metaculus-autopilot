@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       paced:
-        description: "Wait half an hour first (the workflow sets this when it starts its own next run)"
+        description: "Wait ten minutes first (the workflow sets this when it starts its own next run)"
         type: boolean
         default: false
   schedule:
@@ -25,14 +25,14 @@ on:
 jobs:
   # GitHub's scheduler started two scheduled runs in a day and a half, so every run starts the
   # next one itself (last step below). This job makes that next run wait: the "pace"
-  # environment has a 30-minute wait timer and nothing else, and waiting there uses no runner.
+  # environment has a 10-minute wait timer and nothing else, and waiting there uses no runner.
   # To stop the chain, cancel the run that is waiting or working, or disable this workflow.
   pace:
     if: inputs.paced
     runs-on: ubuntu-latest
     environment: pace
     steps:
-      - run: echo "Waited half an hour."
+      - run: echo "Waited ten minutes."
   watch:
     needs: pace
     # Not always(): a job that always runs ignores an ordinary cancel, as one run showed.
@@ -140,7 +140,18 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/watch_markets.yaml/enable"
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/watch_markets.yaml/enable"
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/fast_lane.yaml/enable"
+      # The fast lane (fast.py) starts its own next run; this starts it again if that chain has stopped.
+      - name: Restart the fast lane if it has stopped
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active=$(gh run list -R "$GITHUB_REPOSITORY" --workflow fast_lane.yaml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$active" -eq 0 ]; then gh workflow run fast_lane.yaml -R "$GITHUB_REPOSITORY"; fi
       # Only when no other run of this workflow is waiting or running, so there is one chain.
       # Cancelling a run stops the chain: a cancelled run starts no successor.
       - name: Start the next run

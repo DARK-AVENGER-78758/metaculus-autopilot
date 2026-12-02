@@ -108,7 +108,7 @@ def watch_list() -> tuple[list[tuple[dict, dict]], list[str]]:
         for row in rows:
             watch[row["id"]] = (row, bet)
     outcomes = {row["id"]: row["outcome"] for row in read_ledger() if "outcome" in row}
-    trades = _trades()
+    trades = _read("bets.jsonl")  # not lab.jsonl: the lab's markets need no forecast, and settle() follows them anyway
     held = {key: bought["url"] for name in wallet.WALLETS for key, bought in wallet.book(name, trades, outcomes)[1].items()}
     for key, link in held.items():  # a market with an open practice position is followed until it resolves
         if key not in watch:
@@ -206,8 +206,8 @@ def read_ledger() -> list[dict]:
 
 
 def _trades() -> list[dict]:
-    """The practice trade log, each trade marked with its kind of market (older trades were not stamped with it)."""
-    trades = _read("bets.jsonl")
+    """Both practice trade logs, each trade marked with its kind of market (older trades were not stamped with it)."""
+    trades = wallet.read_trades(PRIVATE)
     for trade in trades:
         if not trade.get("kind"):
             trade["kind"] = bench.kind(trade["question"])
@@ -279,15 +279,16 @@ def _first_forecasts(ledger: list[dict]) -> dict[str, dict]:
     return first
 
 
-def settle(ledger: list[dict], at: str) -> list[dict]:
-    """An outcome record for each forecast market that has resolved since the last look.
+def settle(ledger: list[dict], at: str, held: set[str] = frozenset()) -> list[dict]:
+    """An outcome record for each forecast or held market that has resolved since the last look.
 
     `run` is the stamp this run puts on its trades, so the referee can tell exactly which
-    trades were made knowing the result.
+    trades were made knowing the result. `held` adds the markets of open practice positions,
+    such as the lab's, which the bot never forecast.
     """
     done = {row["id"] for row in ledger if "outcome" in row}
     found = []
-    for key in _first_forecasts(ledger):
+    for key in dict.fromkeys([*_first_forecasts(ledger), *sorted(held)]):
         if key in done:
             continue
         try:
@@ -559,9 +560,14 @@ def watch(bot: autopilot.Autopilot, tell: bool) -> tuple[list, list[str]]:
         if tell:
             hooks.save_state(key, state)
     first = _first_forecasts(ledger + fresh)
-    settled_now = settle(ledger + fresh, now.isoformat(timespec="seconds"))
+    known = {row["id"]: row["outcome"] for row in ledger if "outcome" in row}
+    log = _trades()
+    open_markets = {wallet.market_of(key) for name in wallet.WALLETS for key in wallet.book(name, log, known)[1]}
+    settled_now = settle(ledger + fresh, now.isoformat(timespec="seconds"), open_markets)
     for outcome in settled_now:
         fresh.append(outcome)
+        if outcome["id"] not in first:
+            continue  # a lab market: nothing forecast to report
         row = first[outcome["id"]]
         private.append(
             f"- Resolved {'Yes' if outcome['outcome'] else 'No'}: [{row['question']}]({row['url']}). "

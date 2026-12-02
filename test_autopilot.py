@@ -1373,6 +1373,100 @@ def test_run_end_to_end_in_both_lanes():
         hooks.poll = real_poll
 
 
+def test_lab_wallets_buy_only_what_is_sure_and_count_fills_strictly():
+    import lab
+
+    now = datetime(2026, 12, 2, 6, tzinfo=timezone.utc)
+    at = now.isoformat()
+
+    def row(n, question, bid, ask, days=3, **extra):
+        return {
+            "id": f"polymarket-m{n}", "question": question, "url": f"https://polymarket.com/market/m{n}", "price": (bid + ask) / 2,
+            "bid": bid, "ask": ask, "liquidity": 5000.0, "fee_rate": 0.05, "fee_exponent": 1.0, "min_shares": 5.0, "rebate": 0.25,
+            "tokens": [f"y{n}", f"n{n}"], "tick": 0.01, "condition": f"c{n}", "group": "", "volume": 1000.0 - n,
+            "market_info_close_datetime": (now + timedelta(days=days)).isoformat(), **extra,
+        }
+
+    def event(markets, neg_risk=False):
+        return {"slug": "e", "title": "", "description": "", "neg_risk": neg_risk, "augmented": False, "end": "", "markets": markets, "listed": len(markets)}
+
+    # A ladder priced the wrong way round: "reach $100k" Yes bid 0.40 above "reach $90k" Yes ask 0.30. Yes 90k + No 100k pays at least 1.
+    up = [row(1, "Will Bitcoin reach $90,000 by December 5?", 0.28, 0.30), row(2, "Will Bitcoin reach $100,000 by December 5?", 0.40, 0.42)]
+    assert [[m["id"] for m in rungs] for rungs in lab.ladders(up)] == [["polymarket-m1", "polymarket-m2"]]
+    assert lab.ladders([row(3, "Will Bitcoin dip to $60,000 by December 5?", 0.2, 0.3), row(4, "Will Bitcoin dip to $50,000 by December 5?", 0.1, 0.2)])[0][0]["id"] == "polymarket-m3"
+    sets = lab.candidate_sets([event(up)])
+    assert [(label.split(":")[0], [side for _, side in legs], pays) for label, legs, pays in sets] == [("ladder", ["yes", "no"], 1)]
+    # Three outcomes of which at most one wins, Yes bids adding to 1.05: all three Nos cost 1.95 and pay at least 2.
+    race = [row(5, "Will A win?", 0.40, 0.42), row(6, "Will B win?", 0.35, 0.37), row(7, "Will C win?", 0.30, 0.32)]
+    assert [label.split(":")[0] for label, _, _ in lab.candidate_sets([event(race, neg_risk=True)])] == ["all-no"]
+    assert not lab.candidate_sets([event(race[:2], neg_risk=True) | {"listed": 3}])  # an outcome missing: no set
+
+    def book(token, ask, ask_size, bid):
+        return {"asset_id": token, "asks": [{"price": str(ask), "size": str(ask_size)}], "bids": [{"price": str(bid), "size": "100"}]}
+
+    fake_books = lambda tokens: {"y1": book("y1", 0.30, 40, 0.28), "n2": book("n2", 0.60, 25, 0.58)}  # noqa: E731
+    bought = lab.arbitrage(lab.ARB, [event(up)], 1000.0, {}, at, now, fetch_books=fake_books)
+    assert [(t["id"], t["side"], t["price"]) for t in bought] == [("polymarket-m1", "yes", 0.30), ("polymarket-m2", "no", 0.60)]
+    assert bought[0]["shares"] == bought[1]["shares"] == 21.68  # 20 coins (2%) over the set's 0.9225 cost with fees, within the 25 on offer
+    assert wallet.audit(bought, {}) == []
+    # Fees eat a thin gap: the same set at 0.49 + 0.50 is not bought.
+    thin = lambda tokens: {"y1": book("y1", 0.49, 40, 0.47), "n2": book("n2", 0.50, 25, 0.48)}  # noqa: E731
+    assert lab.arbitrage(lab.ARB, [event(up)], 1000.0, {}, at, now, fetch_books=thin) == []
+    # Paid out at resolution: price reached $95k, so the 90k Yes wins and the 100k No wins too.
+    coins, held, gains = wallet.book(lab.ARB, bought, {"polymarket-m1": 1, "polymarket-m2": 0})
+    assert not held and coins > 1000 + 20 and all(gain > 0 for gain in gains)
+
+    # The market maker quotes a tick inside a 3-tick spread on both sides, and is filled only when the market trades through.
+    wide = [row(8, "Will X happen?", 0.40, 0.44)]
+    fills, orders = lab.make_markets(lab.MAKER, [event(wide)], {}, 1000.0, {}, at, now, trades_through=lambda m, s: [])
+    assert not fills and sorted((o["side"], o["price"]) for o in orders.values()) == [("no", 0.57), ("yes", 0.41)]
+    later = (now + timedelta(minutes=3)).isoformat()
+    # The bid sitting below the Yes order is not a fill; an offer to sell at 0.405 is.
+    fills, kept = lab.make_markets(lab.MAKER, [event([row(8, "Will X happen?", 0.40, 0.44)])], orders, 1000.0, {}, later, now, trades_through=lambda m, s: [])
+    assert not fills
+    fills, kept = lab.make_markets(lab.MAKER, [event([row(8, "Will X happen?", 0.38, 0.44)])], orders, 1000.0, {}, later, now, trades_through=lambda m, s: [0.405])
+    assert [(t["id"], t["side"], t["price"], t["through"]) for t in fills] == [("polymarket-m8", "yes", 0.41, 0.405)]
+    assert fills[0]["fee"] < 0 and wallet.audit(fills, {}) == []  # a maker earns the rebate
+    assert {(o["side"], o["price"]) for o in kept.values()} == {("no", 0.57)}  # the other side stays put to lock in the spread
+    held = {fills[0]["id"]: fills[0]}
+    second, _ = lab.make_markets(lab.MAKER, [event([row(8, "Will X happen?", 0.44, 0.47)])], kept, 980.0, held, later, now, trades_through=lambda m, s: [])
+    assert [(t["id"], t["side"], t["shares"]) for t in second] == [("polymarket-m8#no", "no", fills[0]["shares"])]
+    both = fills + second
+    assert wallet.audit(both, {}) == []
+    assert round(sum(t["coins"] for t in both), 2) < fills[0]["shares"]  # the pair costs less than the 1 coin a share it is sure to pay
+    assert wallet.book(lab.MAKER, both, {"polymarket-m8": 0})[0] > 1000  # whichever side wins
+    assert "counted as filled" in wallet.audit([{**fills[0], "through": 0.42}], {})[0]
+
+    # The price model: at the money, ending above is a coin flip; touching is likelier than ending past.
+    assert lab.parse_price("Will the price of Bitcoin be above $66,000 on December 2?") == ("BTC-USD", "above", 66000.0)
+    assert lab.parse_price("Will Ethereum dip to $2,500 November 30-December 6?") == ("ETH-USD", "down", 2500.0)
+    assert lab.parse_price("Bitcoin Up or Down - December 2, 12:10AM") is None
+    assert abs(lab.chance("above", 100, 100, 0.0001) - 0.5) < 0.01
+    assert lab.chance("up", 100, 110, 0.1) > lab.chance("above", 100, 110, 0.1) and lab.chance("up", 120, 110, 0.1) == 1.0
+    btc = [row(9, "Will the price of Bitcoin be above $60,000 on December 3?", 0.50, 0.52, days=1)]
+    priced = lab.price_chances([event(btc)], now, read=lambda product: (66000.0, 0.005))
+    assert priced[0][1] > 0.95  # 10% above the line with a day left at 0.5% an hour
+    bets = lab.model_bets(lab.PRICE, priced, 1000.0, {}, at, now)
+    assert [(t["side"], t["price"]) for t in bets] == [("yes", 0.52)] and wallet.audit(bets, {}) == []
+
+    # The weather model: bands read as reported, chances from ensemble members.
+    assert lab.bucket("54-55°F") == (54.0, 55.0) and lab.bucket("7°C or below")[1] == 7.0 and lab.bucket("17°C or higher")[0] == 17.0
+    assert lab.bucket("-3°C") == (-3.0, -3.0)
+    seoul = {**event([row(10, "Will the highest temperature in Seoul be 15°C on December 3?", 0.30, 0.33, days=1.2, group="15°C"),
+                      row(11, "Will it be 16°C or higher on December 3?", 0.50, 0.53, days=1.2, group="16°C or higher")]),
+             "title": "Highest temperature in Seoul (Incheon) on December 3?", "end": "2026-12-03T12:00:00Z",
+             "description": "the highest temperature reported at Incheon Intl Airport (RKSI) on 3 Dec '26"}
+    members = {"daily": {f"temperature_2m_max_member{n:02d}": [15.0] for n in range(30)}}
+    chances = dict((m["id"], p) for m, p in lab.weather_chances([seoul], now, read=lambda url: members))
+    assert 0.3 < chances["polymarket-m10"] < 0.45 and 0.2 < chances["polymarket-m11"] < 0.35  # all 30 runs say 15.0: the line between bands
+
+    # Both logs are read together, in time order.
+    with tempfile.TemporaryDirectory() as folder:
+        Path(folder, "bets.jsonl").write_text(json.dumps({"at": "2026-12-02T07:00:00+00:00", "n": 2}) + "\n", encoding="utf-8")
+        Path(folder, "lab.jsonl").write_text(json.dumps({"at": "2026-12-02T06:00:00+00:00", "n": 1}) + "\n", encoding="utf-8")
+        assert [t["n"] for t in wallet.read_trades(folder)] == [1, 2]
+
+
 if __name__ == "__main__":
     tests = [check for name, check in sorted(globals().items()) if name.startswith("test_")]
     for check in tests:
