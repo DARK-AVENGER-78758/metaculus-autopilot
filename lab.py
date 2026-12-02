@@ -159,8 +159,18 @@ def model_bets(name: str, priced: list[tuple[dict, float]], coins: float, held: 
 
 # ---------- arbitrage ----------
 
-UP = r"\b(reach|reaches|above|over|hit|hits|exceed|exceeds|at least|or more|higher than|greater than)\b"
-DOWN = r"\b(dip|dips|below|under|fall|falls|drop|drops|less than|lower than)\b"
+UP = r"\b(reach|reaches|above|over|hit|hits|exceed|exceeds|at least|or more|higher than|greater than)\b|\(high\)"
+DOWN = r"\b(dip|dips|below|under|fall|falls|drop|drops|less than|lower than)\b|\(low\)"
+
+
+def direction(question: str) -> str | None:
+    """"up" when a higher threshold is harder to reach, "down" when a lower one is, None when unclear.
+
+    A falling word wins over a rising one: "hit (LOW) $560" is a fall to $560, though it says "hit".
+    """
+    if re.search(DOWN, question, re.I):
+        return "down"
+    return "up" if re.search(UP, question, re.I) else None
 
 
 def threshold(question: str) -> float | None:
@@ -177,16 +187,20 @@ def ladders(markets: list[dict]) -> list[list[dict]]:
     """
     groups: dict[tuple[str, str], list[tuple[float, dict]]] = {}
     for market in markets:
-        question, level = market["question"], threshold(market["question"])
-        up, down = bool(re.search(UP, question, re.I)), bool(re.search(DOWN, question, re.I))
-        if level is None or up == down or re.search(r"\bbetween\b|\d\s*-\s*\$?\d", question):
+        question, level, way = market["question"], threshold(market["question"]), direction(market["question"])
+        if level is None or not way or re.search(r"\bbetween\b|\d\s*-\s*\$?\d", question):
             continue
-        direction = "up" if up else "down"
-        groups.setdefault((direction, re.sub(r"\$\s?[\d,.]+\s*[kmb]?\b", "#", question.lower())), []).append((level, market))
-    return [
-        [market for _, market in sorted(rungs, key=lambda pair: pair[0] if direction == "up" else -pair[0])]
-        for (direction, _), rungs in groups.items() if len(rungs) >= 2
-    ]
+        groups.setdefault((way, re.sub(r"\$\s?[\d,.]+\s*[kmb]?\b", "#", question.lower())), []).append((level, market))
+    found = []
+    for (way, _), rungs in groups.items():
+        ordered = [market for _, market in sorted(rungs, key=lambda pair: pair[0] if way == "up" else -pair[0])]
+        # A real mispricing is local: the market as a whole must price the easiest rung above the hardest, and most
+        # neighbours easier-first, or the wording was misread. Two rungs cannot show that, so a ladder needs three.
+        mids = [(market["bid"] + market["ask"]) / 2 for market in ordered]
+        agree = sum(a >= b for a, b in zip(mids, mids[1:]))
+        if len(ordered) >= 3 and mids[0] > mids[-1] and agree >= (len(ordered) - 1) / 2:
+            found.append(ordered)
+    return found
 
 
 def candidate_sets(events: list[dict]) -> list[tuple[str, list[tuple[dict, str]], int]]:
@@ -390,7 +404,7 @@ def parse_price(question: str) -> tuple[str, str, float] | None:
     if not touch and re.search(r"\b(below|lower than|less than)\b", text):
         return product, "below", level
     if touch:
-        return product, "up" if touch.group(1).startswith(("reach", "hit")) else "down", level
+        return product, direction(question), level
     return None
 
 

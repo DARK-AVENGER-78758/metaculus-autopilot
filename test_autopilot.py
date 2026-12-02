@@ -1390,12 +1390,21 @@ def test_lab_wallets_buy_only_what_is_sure_and_count_fills_strictly():
     def event(markets, neg_risk=False):
         return {"slug": "e", "title": "", "description": "", "neg_risk": neg_risk, "augmented": False, "end": "", "markets": markets, "listed": len(markets)}
 
-    # A ladder priced the wrong way round: "reach $100k" Yes bid 0.40 above "reach $90k" Yes ask 0.30. Yes 90k + No 100k pays at least 1.
-    up = [row(1, "Will Bitcoin reach $90,000 by December 5?", 0.28, 0.30), row(2, "Will Bitcoin reach $100,000 by December 5?", 0.40, 0.42)]
-    assert [[m["id"] for m in rungs] for rungs in lab.ladders(up)] == [["polymarket-m1", "polymarket-m2"]]
-    assert lab.ladders([row(3, "Will Bitcoin dip to $60,000 by December 5?", 0.2, 0.3), row(4, "Will Bitcoin dip to $50,000 by December 5?", 0.1, 0.2)])[0][0]["id"] == "polymarket-m3"
+    # A ladder with one rung priced the wrong way round: "reach $100k" Yes bid 0.40 above "reach $90k" Yes ask 0.30.
+    # Yes 90k + No 100k pays at least 1. The rest of the ladder (80k at 0.70, 110k at 0.10) is priced easier-first.
+    up = [row(1, "Will Bitcoin reach $90,000 by December 5?", 0.28, 0.30), row(2, "Will Bitcoin reach $100,000 by December 5?", 0.40, 0.42),
+          row(12, "Will Bitcoin reach $80,000 by December 5?", 0.69, 0.71), row(13, "Will Bitcoin reach $110,000 by December 5?", 0.09, 0.11)]
+    assert [[m["id"] for m in rungs] for rungs in lab.ladders(up)] == [["polymarket-m12", "polymarket-m1", "polymarket-m2", "polymarket-m13"]]
+    assert lab.ladders([row(3, "Will Bitcoin dip to $60,000 by December 5?", 0.3, 0.32), row(4, "Will Bitcoin dip to $50,000 by December 5?", 0.1, 0.12),
+                        row(14, "Will Bitcoin dip to $40,000 by December 5?", 0.02, 0.04)])[0][0]["id"] == "polymarket-m3"
+    # "hit (LOW) $560" is a fall, though it says "hit": priced correctly, it is no arbitrage (a misreading once made 25 false sets).
+    low = [row(15, "Will Meta (META) hit (LOW) $560 Week of November 30 2026?", 0.01, 0.02), row(16, "Will Meta (META) hit (LOW) $580 Week of November 30 2026?", 0.04, 0.05),
+           row(17, "Will Meta (META) hit (LOW) $600 Week of November 30 2026?", 0.15, 0.17)]
+    assert lab.direction(low[0]["question"]) == "down" and [m["id"] for m in lab.ladders(low)[0]] == ["polymarket-m17", "polymarket-m16", "polymarket-m15"]
+    assert not lab.candidate_sets([event(low)])
+    assert not lab.ladders(low[:2])  # two rungs cannot show which way the market reads them
     sets = lab.candidate_sets([event(up)])
-    assert [(label.split(":")[0], [side for _, side in legs], pays) for label, legs, pays in sets] == [("ladder", ["yes", "no"], 1)]
+    assert [(label, [side for _, side in legs], pays) for label, legs, pays in sets] == [("ladder:polymarket-m1|polymarket-m2", ["yes", "no"], 1)]
     # Three outcomes of which at most one wins, Yes bids adding to 1.05: all three Nos cost 1.95 and pay at least 2.
     race = [row(5, "Will A win?", 0.40, 0.42), row(6, "Will B win?", 0.35, 0.37), row(7, "Will C win?", 0.30, 0.32)]
     assert [label.split(":")[0] for label, _, _ in lab.candidate_sets([event(race, neg_risk=True)])] == ["all-no"]
