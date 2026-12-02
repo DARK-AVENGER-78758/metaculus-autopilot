@@ -503,7 +503,14 @@ def scorecard(
         ]
         lines += _lessons(learned)
         lines += ["", _trader(trusted or {})]
-        cents =lambda price: "not quoted" if price is None else f"{price * 100:.0f}¢"  # noqa: E731
+        lines += ["", (
+            f"**The lab** ({', '.join(wallet.LAB)}): wallets that bet without the bot's forecast, every three minutes in the "
+            "fast lane. Arbitrage buys only sets sure to pay more than they cost after fees, as many shares as the order book "
+            "holds. The market maker's orders count as filled only when the market traded through their price. The price and "
+            "weather models bet where Coinbase volatility or weather-model runs give a side 8 points more than its price. "
+            "See lab.py."
+        )]
+        cents = lambda price: "not quoted" if price is None else f"{price * 100:.0f}¢"  # noqa: E731
         if held:
             lines += ["", "### Open practice positions", "", "| Rule | Side | Paid | Sells for now | Gain | Market |", "|---|---|---|---|---|---|"]
             lines += [
