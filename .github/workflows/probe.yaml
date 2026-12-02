@@ -1,0 +1,79 @@
+name: Probe market data
+
+# One-off: checks which public Polymarket and price data answer from GitHub's servers, and in
+# what shape, before the arbitrage, market-maker and price-skill wallets are built. Read only.
+on: workflow_dispatch
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe
+        run: |
+          pip -q install requests
+          python - <<'EOF'
+          import json, requests, statistics, collections
+          S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0"
+          def get(url, **kw):
+              try:
+                  r = S.get(url, timeout=20, **kw); print(f"\n### {r.status_code} {url[:140]}"); return r.json()
+              except Exception as e:
+                  print(f"\n### FAILED {url[:140]}: {type(e).__name__} {e}"); return None
+          G = "https://gamma-api.polymarket.com"
+          events = []
+          for offset in range(0, 500, 100):
+              page = get(f"{G}/events?closed=false&active=true&limit=100&offset={offset}&order=volume24hr&ascending=false") or []
+              events += page
+          print("events:", len(events))
+          if events:
+              e = events[0]; print("EVENT KEYS:", sorted(e))
+              m = (e.get("markets") or [{}])[0]; print("MARKET KEYS:", sorted(m))
+              print("sample market:", json.dumps({k: m.get(k) for k in m if k not in ("description", "image", "icon", "events")})[:2500])
+          neg = [e for e in events if e.get("negRisk") or e.get("enableNegRisk")]
+          print("negRisk events:", len(neg), "| augmented:", sum(bool(e.get("negRiskAugmented")) for e in neg))
+          sums, show = [], []
+          for e in neg:
+              ms = [m for m in e.get("markets") or [] if m.get("active") and not m.get("closed")]
+              asks = [m.get("bestAsk") for m in ms]
+              if len(ms) >= 2 and all(a not in (None, 0) for a in asks):
+                  total = sum(float(a) for a in asks); sums.append(total)
+                  show.append((total, len(ms), bool(e.get("negRiskAugmented")), e.get("title", "")[:70],
+                               sum(float(m.get("bestBid") or 0) for m in ms)))
+          if sums:
+              print("sum of best Yes asks: min %.3f median %.3f; under 1.00: %d of %d" % (min(sums), statistics.median(sums), sum(s < 1 for s in sums), len(sums)))
+              for row in sorted(show)[:15]:
+                  print("  yes-ask sum %.3f  n=%d augmented=%s  bid-sum %.3f  %s" % (row[0], row[1], row[2], row[4], row[3]))
+          print("fee fields seen:", collections.Counter((m.get("feesEnabled"), json.dumps(m.get("feeSchedule"))[:80]) for e in events[:60] for m in e.get("markets") or []).most_common(6))
+          print("reward fields:", [(m.get("rewardsMinSize"), m.get("rewardsMaxSpread"), m.get("clobRewards")) for m in (events[0].get("markets") or [])[:3]] if events else None)
+          m = next((m for e in neg for m in e.get("markets") or [] if m.get("clobTokenIds")), None)
+          if m:
+              token = json.loads(m["clobTokenIds"])[0]
+              book = get(f"https://clob.polymarket.com/book?token_id={token}")
+              if book: print("BOOK KEYS:", sorted(book), "| bids:", book.get("bids", [])[-3:], "| asks:", book.get("asks", [])[-3:])
+              try:
+                  r = S.post("https://clob.polymarket.com/books", json=[{"token_id": token}], timeout=20); print("\n### POST /books", r.status_code, str(r.text)[:300])
+              except Exception as e: print("POST /books FAILED", e)
+              trades = get(f"https://data-api.polymarket.com/trades?market={m.get('conditionId')}&limit=5")
+              print("TRADES:", json.dumps(trades)[:1200])
+              get(f"https://clob.polymarket.com/trades?market={m.get('conditionId')}")
+          for q in ("temperature", "highest temperature"):
+              found = get(f"{G}/public-search?q={q}&limit_per_type=5") or {}
+              for e in (found.get("events") or [])[:5]:
+                  print("  WEATHER:", e.get("title"), "|", (e.get("description") or "")[:300].replace("\n", " "))
+          print("PRICE-LIKE TITLES:")
+          for e in events:
+              for mk in e.get("markets") or []:
+                  q = mk.get("question", "")
+                  if any(w in q.lower() for w in ("bitcoin", "ethereum", "solana", "xrp", "price of", "above", "reach")):
+                      print("  ", q[:110], "| ends", mk.get("endDate"))
+          c = get("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400")
+          print("coinbase candles:", len(c or []), (c or [None])[0])
+          w = get("https://api.open-meteo.com/v1/forecast?latitude=40.78&longitude=-73.97&daily=temperature_2m_max&temperature_unit=fahrenheit&forecast_days=3")
+          print("open-meteo:", json.dumps(w)[:400])
+          y = get("https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1mo&interval=1d")
+          print("yahoo ok:", bool(y and y.get("chart", {}).get("result")))
+          EOF
