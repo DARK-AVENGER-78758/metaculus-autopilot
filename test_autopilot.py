@@ -712,6 +712,10 @@ def test_market_lane_reads_bets_gives_guidance_keeps_score_and_keeps_bets_privat
     assert "### What the bot has taught itself" in card and "**other markets:** still learning" in card
     assert "### Latest practice trades" in card and "Back the bot bought 39 Yes at 51¢ for 20 coins (bot 70%, bid 49¢, ask 51¢, fee 0.00)" in card
     assert "Markets forecast: 1. Resolved: 1." in card and "| Bot | 100% |" in card and "Could not read the market at https://polymarket.com/market/gone" in card
+    # Lab trades carry no bot forecast; the scorecard must still list them (this crashed half the runs on 2 Dec).
+    lab_trade = {key: value for key, value in bets[0].items() if key != "forecast"} | {"rule": "Price model"}
+    card = markets.scorecard([], [], wallet.standings(bets, {}, {}), [], [lab_trade])
+    assert "Price model bought 39 Yes at 51¢ for 20 coins (bid 49¢, ask 51¢, fee 0.00)" in card
 
 
 def test_each_day_is_assessed_once_and_too_few_bets_widen_the_watch():

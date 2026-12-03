@@ -523,7 +523,7 @@ def scorecard(
             lines += [
                 f"- {trade['at'][:16].replace('T', ' ')}: {trade['rule']} {'bought' if trade['action'] == 'buy' else 'sold'} "
                 f"{trade['shares']:.0f} {trade['side'].title()} at {cents(trade['price'])} for {trade['coins']:.0f} coins "
-                f"(bot {trade['forecast']:.0%}, bid {cents(trade['bid'])}, ask {cents(trade['ask'])}, fee {trade.get('fee', 0):.2f}). "
+                f"({'bot ' + format(trade['forecast'], '.0%') + ', ' if 'forecast' in trade else ''}bid {cents(trade['bid'])}, ask {cents(trade['ask'])}, fee {trade.get('fee', 0):.2f}). "
                 f"[{trade['question']}]({trade['url']})"
                 for trade in reversed(trades)
             ]
