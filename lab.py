@@ -302,7 +302,7 @@ def _trades_through(market: dict, since: datetime) -> list[float]:
         if float(row.get("timestamp", 0)) <= since.timestamp():
             continue
         price = float(row["price"])
-        prices.append(price if not tokens or row.get("token_id") == tokens[0] else 1 - price)
+        prices.append(price if not tokens or row.get("token_id") == tokens[0] else round(1 - price, 6))
     return prices
 
 
@@ -317,8 +317,8 @@ def _filled(order: dict, market: dict, since: datetime, traded: list[float]) -> 
         seen = traded + ([market["ask"]] if market.get("ask") is not None else [])
         return min((price for price in seen if price < order["price"]), default=None)
     seen = traded + ([market["bid"]] if market.get("bid") is not None else [])  # a No buyer: Yes was bought above 1 - its price
-    through = max((price for price in seen if price > 1 - order["price"]), default=None)
-    return None if through is None else round(1 - through, 6)
+    # Compared in No terms, rounded: 1 - 0.897 is a hair under 0.103, which once let a trade at the order's own price count.
+    return min((no for no in (round(1 - price, 6) for price in seen) if no < order["price"]), default=None)
 
 
 def quotes_for(market: dict) -> tuple[float, float] | None:

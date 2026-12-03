@@ -1449,6 +1449,9 @@ def test_lab_wallets_buy_only_what_is_sure_and_count_fills_strictly():
     assert round(sum(t["coins"] for t in both), 2) < fills[0]["shares"]  # the pair costs less than the 1 coin a share it is sure to pay
     assert wallet.book(lab.MAKER, both, {"polymarket-m8": 0})[0] > 1000  # whichever side wins
     assert "counted as filled" in wallet.audit([{**fills[0], "through": 0.42}], {})[0]
+    # A trade at the order's own price is not through it, whatever 1 - 0.897 rounds to (a live false fill on 2 Dec).
+    no_order, quote = {"side": "no", "price": 0.897}, {"bid": None, "ask": None}
+    assert lab._filled(no_order, quote, now, [0.103]) is None and lab._filled(no_order, quote, now, [0.104]) == 0.896
 
     # The price model: at the money, ending above is a coin flip; touching is likelier than ending past.
     assert lab.parse_price("Will the price of Bitcoin be above $66,000 on December 2?") == ("BTC-USD", "above", 66000.0)
