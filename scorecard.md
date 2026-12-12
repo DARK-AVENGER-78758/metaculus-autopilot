@@ -1,0 +1,867 @@
+# Scorecard
+
+Markets forecast: 502. Resolved: 420.
+
+The bot's record on the 420 watched markets that have resolved: bot right 75%, market price right 80%.
+
+| | Right | Brier (lower is better) |
+|---|---|---|
+| Bot | 75% | 0.177 |
+| Market price when the bot forecast | 80% | 0.140 |
+
+Paper bets (one unit on the bot's side wherever it differed from the price by 5 points or more): 286 bets, 73 won, +5% on the money staked.
+
+## By kind of market
+
+The bot earns a say on a kind after 40 resolved markets there, if it was clearly closer to the truth than the price (a margin of 2.5 or more). Until then its view is shown but not acted on.
+
+| Kind | Resolved | Bot right | Price right | Bot Brier | Price Brier | Margin | Earned a say |
+|---|---|---|---|---|---|---|---|
+| economy | 4 | 100% | 100% | 0.009 | 0.012 | +0.3 | no |
+| election | 18 | 83% | 83% | 0.142 | 0.106 | -0.9 | no |
+| other | 180 | 71% | 76% | 0.199 | 0.162 | -2.8 | no |
+| price | 206 | 79% | 83% | 0.157 | 0.128 | -2.9 | no |
+| screen | 2 | 0% | 100% | 0.689 | 0.010 | -75.4 | no |
+| sport | 10 | 70% | 90% | 0.213 | 0.109 | -2.2 | no |
+
+## Resolved
+
+- Yes: bot 35%, market 84%. [Will the highest temperature in Chengdu be 15°C on November 16?](https://polymarket.com/market/highest-temperature-in-chengdu-on-november-16-2026-15c)
+- No: bot 59%, market 57%. [Will Elon Musk post 65-89 tweets from November 14 to November 16, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-14-november-16-2026-65-89)
+- No: bot 21%, market 8%. [Will the price of Bitcoin be above $68,000 on November 16?](https://polymarket.com/market/bitcoin-above-68k-on-november-16-2026)
+- Yes: bot 30%, market 84%. [Will the highest temperature in Helsinki be 6°C on November 16?](https://polymarket.com/market/highest-temperature-in-helsinki-on-november-16-2026-6c)
+- No: bot 15%, market 14%. [Exact Score: Any Other Score?](https://polymarket.com/market/es2-alb-cel-2026-11-16-exact-score-any-other)
+- No: bot 28%, market 29%. [Will the price of Bitcoin be above $66,000 on November 16?](https://polymarket.com/market/bitcoin-above-66k-on-november-16-2026)
+- No: bot 31%, market 28%. [Will Netherlands win on 2026-11-16?](https://polymarket.com/market/unl-ger-nld-2026-11-16-nld)
+- No: bot 15%, market 8%. [Will the price of Ethereum be above $1,900 on November 16?](https://polymarket.com/market/ethereum-above-1900-on-november-16-2026)
+- Yes: bot 40%, market 52%. [Will Germany win on 2026-11-16?](https://polymarket.com/market/unl-ger-nld-2026-11-16-ger)
+- No: bot 28%, market 5%. [Will Bitcoin dip to $60,000 on November 16?](https://polymarket.com/market/will-bitcoin-dip-to-60k-on-november-16-2026)
+- Yes: bot 43%, market 56%. [Will Switzerland win on 2026-11-16?](https://polymarket.com/market/unl-che-sco-2026-11-16-che)
+- No: bot 28%, market 22%. [Will Bitcoin reach $67,000 on November 16?](https://polymarket.com/market/will-bitcoin-reach-67k-on-november-16-2026)
+- No: bot 22%, market 6%. [Will Bitcoin dip to $61,000 on November 16?](https://polymarket.com/market/will-bitcoin-dip-to-61k-on-november-16-2026)
+- No: bot 35%, market 24%. [Will Bitcoin dip to $62,000 on November 16?](https://polymarket.com/market/will-bitcoin-dip-to-62k-on-november-16-2026)
+- No: bot 39%, market 14%. [Will Ethereum dip to $1,700 on November 16?](https://polymarket.com/market/will-ethereum-dip-to-1700-on-november-16-2026)
+- No: bot 10%, market 12%. [Will Elon Musk post 240-259 tweets from November 10 to November 17, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-10-november-17-2026-240-259)
+- Yes: bot 75%, market 86%. [Will the price of Bitcoin be above $62,000 on November 17?](https://polymarket.com/market/bitcoin-above-62k-on-november-17-2026)
+- No: bot 24%, market 5%. [Will Ethereum reach $1,900 on November 16?](https://polymarket.com/market/will-ethereum-reach-1900-on-november-16-2026)
+- Yes: bot 48%, market 64%. [Will Chiang Wan-an win the next Taipei Mayor election?](https://polymarket.com/market/will-chiang-wan-an-win-the-next-taipei-mayor-election-20260813125857101)
+- No: bot 44%, market 36%. [Will Puma Shen win the next Taipei Mayor election?](https://polymarket.com/market/will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102)
+- Yes: bot 84%, market 92%. [Israel x Iran ceasefire continues through November 22?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-november-22)
+- Yes: bot 8%, market 6%. [Will Jensen Huang rejoin NVIDIA by November 30, 2026?](https://polymarket.com/market/will-jensen-huang-rejoin-nvidia-by-november-30-2026)
+- No: bot 15%, market 10%. [Will Bitcoin dip to $52,500 in November?](https://polymarket.com/market/will-bitcoin-dip-to-52pt5k-in-november-2026)
+- No: bot 19%, market 9%. [Will Bitcoin reach $68,000 on November 16?](https://polymarket.com/market/will-bitcoin-reach-68k-on-november-16-2026)
+- Yes: bot 16%, market 90%. [Will "Heartland" be the top global Netflix movie this week?](https://polymarket.com/market/will-heartland-be-the-top-global-netflix-movie-this-week)
+- Yes: bot 25%, market 14%. [Will Jensen Huang rejoin NVIDIA by December 31, 2026?](https://polymarket.com/market/will-jensen-huang-rejoin-nvidia-by-december-31-2026)
+- No: bot 15%, market 8%. [Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?](https://polymarket.com/market/will-the-fed-increase-interest-rates-by-50-bps-after-the-december-2026-meeting-20260729232808637)
+- Yes: bot 5%, market 56%. [Will the White House call a full lid by 6:30 PM on November 18?](https://polymarket.com/market/will-the-white-house-call-a-full-lid-by-630-pm-on-november-18-2026)
+- No: bot 19%, market 12%. [Will the price of Ethereum be above $1,900 on November 17?](https://polymarket.com/market/ethereum-above-1900-on-november-17-2026)
+- No: bot 29%, market 18%. [Will the highest temperature in New York City be between 56-57°F on November 17?](https://polymarket.com/market/highest-temperature-in-nyc-on-november-17-2026-56-57f)
+- Yes: bot 89%, market 90%. [Will the Fed increase interest rates by 25 bps after the December 2026 meeting?](https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636)
+- No: bot 56%, market 81%. [Will the price of Bitcoin be above $64,000 on November 17?](https://polymarket.com/market/bitcoin-above-64k-on-november-17-2026)
+- No: bot 16%, market 5%. [Will the price of Bitcoin be above $68,000 on November 17?](https://polymarket.com/market/bitcoin-above-68k-on-november-17-2026)
+- Yes: bot 45%, market 50%. [Will Bosnia and Herzegovina win on 2026-11-17?](https://polymarket.com/market/unl-bih-rom-2026-11-17-bih)
+- No: bot 56%, market 42%. [Will Denmark win on 2026-11-17?](https://polymarket.com/market/unl-den-nor-2026-11-17-den)
+- No: bot 56%, market 52%. [Will Austria win on 2026-11-17?](https://polymarket.com/market/unl-isr-aut-2026-11-17-aut)
+- No: bot 4%, market 52%. [Will Elon Musk post 260-279 tweets from November 10 to November 17, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-10-november-17-2026-260-279)
+- No: bot 16%, market 5%. [US announces end of Iranian blockade by November 30, 2026?](https://polymarket.com/market/us-announces-end-of-iranian-blockade-by-november-30-2026)
+- Yes: bot 48%, market 70%. [Will Portugal win on 2026-11-17?](https://polymarket.com/market/unl-wal-prt-2026-11-17-prt)
+- No: bot 36%, market 6%. [Will Elon Musk post 40-64 tweets from November 16 to November 18, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-16-november-18-2026-40-64)
+- No: bot 30%, market 10%. [Will Bitcoin dip to $62,000 on November 17?](https://polymarket.com/market/will-bitcoin-dip-to-62k-on-november-17-2026)
+- Yes: bot 35%, market 36%. [Will Norway win on 2026-11-17?](https://polymarket.com/market/unl-den-nor-2026-11-17-nor)
+- No: bot 12%, market 6%. [Will Bitcoin reach $67,000 on November 17?](https://polymarket.com/market/will-bitcoin-reach-67k-on-november-17-2026)
+- No: bot 22%, market 24%. [Will Elon Musk post 65-89 tweets from November 16 to November 18, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-16-november-18-2026-65-89)
+- Yes: bot 88%, market 72%. [Will Zimbabwe win?](https://polymarket.com/market/crint-afg-zwe-2026-11-13-zwe)
+- No: bot 19%, market 9%. [Will Ethereum dip to $1,700 on November 17?](https://polymarket.com/market/will-ethereum-dip-to-1700-on-november-17-2026)
+- No: bot 32%, market 11%. [Will Bitcoin dip to $63,000 on November 17?](https://polymarket.com/market/will-bitcoin-dip-to-63k-on-november-17-2026)
+- Yes: bot 4%, market 76%. [Will GPT Astra 6.1+ be released on November 17, 2026?](https://polymarket.com/market/will-gpt-astra-6pt1-be-released-on-november-17-2026)
+- No: bot 38%, market 18%. [Will Ethereum dip to $1,750 on November 17?](https://polymarket.com/market/will-ethereum-dip-to-1750-on-november-17-2026)
+- No: bot 28%, market 57%. [Will the highest temperature in Seoul (Incheon) be 10°C on November 18?](https://polymarket.com/market/highest-temperature-in-seoul-on-november-18-2026-10c)
+- No: bot 18%, market 6%. [Will the price of Ethereum be above $1,900 on November 18?](https://polymarket.com/market/ethereum-above-1900-on-november-18-2026)
+- No: bot 24%, market 12%. [Will the price of Bitcoin be above $66,000 on November 18?](https://polymarket.com/market/bitcoin-above-66k-on-november-18-2026)
+- No: bot 24%, market 18%. [Will the price of Ethereum be above $1,900 on November 19?](https://polymarket.com/market/ethereum-above-1900-on-november-19-2026)
+- Yes: bot 38%, market 95%. [Will Trump leave China on November 19?](https://polymarket.com/market/will-trump-leave-china-on-november-19)
+- No: bot 14%, market 8%. [Will the highest temperature in Guangzhou be 26°C on November 18?](https://polymarket.com/market/highest-temperature-in-guangzhou-on-november-18-2026-26c)
+- Yes: bot 85%, market 36%. [Will Trump say "Ukraine" during his trilateral meeting with Xi and Putin?](https://polymarket.com/market/will-trump-say-ukraine-during-his-trilateral-meeting-with-xi-and-putin)
+- No: bot 85%, market 90%. [Will FC Bayern München win on 2026-11-20?](https://polymarket.com/market/bun-bay-koe-2026-11-20-bay)
+- Yes: bot 78%, market 52%. [Will Trump say "Nuclear" or "Nuke" during his trilateral meeting with Xi and Putin?](https://polymarket.com/market/will-trump-say-nuclear-or-nuke-during-his-trilateral-meeting-with-xi-and-putin)
+- No: bot 15%, market 13%. [Will Predict.fun launch a token by November 30, 2026?](https://polymarket.com/market/will-predictfun-launch-a-token-by-november-30-2026)
+- No: bot 22%, market 24%. [Will Elon Musk post 115-139 tweets from November 16 to November 18, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-16-november-18-2026-115-139)
+- No: bot 8%, market 5%. [Will Elon Musk post 140-164 tweets from November 16 to November 18, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-16-november-18-2026-140-164)
+- No: bot 8%, market 8%. [Fourth Jensen Huang affair reported by November 20?](https://polymarket.com/market/fourth-jensen-huang-affair-reported-by-november-20)
+- No: bot 12%, market 17%. [Will Elon Musk post 320-339 tweets from November 13 to November 20, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-13-november-20-2026-320-339)
+- No: bot 25%, market 6%. [Will Bitcoin dip to $61,000 on November 18?](https://polymarket.com/market/will-bitcoin-dip-to-61k-on-november-18-2026)
+- No: bot 42%, market 10%. [Will Bitcoin dip to $62,000 on November 18?](https://polymarket.com/market/will-bitcoin-dip-to-62k-on-november-18-2026)
+- No: bot 32%, market 8%. [Will Ethereum dip to $1,700 on November 18?](https://polymarket.com/market/will-ethereum-dip-to-1700-on-november-18-2026)
+- No: bot 12%, market 8%. [Will Elon Musk post 300-319 tweets from November 13 to November 20, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-13-november-20-2026-300-319)
+- No: bot 12%, market 6%. [Will Bitcoin reach $67,000 on November 18?](https://polymarket.com/market/will-bitcoin-reach-67k-on-november-18-2026)
+- Yes: bot 66%, market 87%. [Will the price of Bitcoin be above $62,000 on November 19?](https://polymarket.com/market/bitcoin-above-62k-on-november-19-2026)
+- Yes: bot 98%, market 88%. [Will Bitcoin dip to $62,500 in November?](https://polymarket.com/market/will-bitcoin-dip-to-62pt5k-in-november-2026-from-november-15)
+- No: bot 35%, market 7%. [Will Bitcoin dip to $60,000 on November 18?](https://polymarket.com/market/will-bitcoin-dip-to-60k-on-november-18-2026)
+- No: bot 16%, market 6%. [Will the price of Bitcoin be above $66,000 on November 19?](https://polymarket.com/market/bitcoin-above-66k-on-november-19-2026)
+- No: bot 71%, market 24%. [Will Team Spirit win 1win Essence III?](https://polymarket.com/market/will-team-spirit-win-1win-essence-iii)
+- Yes: bot 72%, market 86%. [Will the price of Ethereum be above $1,700 on November 19?](https://polymarket.com/market/ethereum-above-1700-on-november-19-2026)
+- No: bot 50%, market 62%. [Will Arsenal FC win on 2026-11-21?](https://polymarket.com/market/epl-new-ars-2026-11-21-ars)
+- Yes: bot 52%, market 50%. [Will AFC Bournemouth win on 2026-11-21?](https://polymarket.com/market/epl-bou-not-2026-11-21-bou)
+- Yes: bot 72%, market 72%. [Will Bitcoin dip to $60,000 by December 31, 2026?](https://polymarket.com/market/will-bitcoin-dip-to-60k-by-december-31-2026-from-july-21)
+- No: bot 62%, market 11%. [Will Trump say "Taiwan" during his trilateral meeting with Xi and Putin?](https://polymarket.com/market/will-trump-say-taiwan-during-his-trilateral-meeting-with-xi-and-putin)
+- No: bot 16%, market 11%. [Will the price of Ethereum be above $1,900 on November 20?](https://polymarket.com/market/ethereum-above-1900-on-november-20-2026)
+- No: bot 70%, market 94%. [Will the price of Bitcoin be above $60,000 on November 20?](https://polymarket.com/market/bitcoin-above-60k-on-november-20-2026)
+- No: bot 34%, market 8%. [Will Bitcoin dip to $60,000 on November 19?](https://polymarket.com/market/will-bitcoin-dip-to-60k-on-november-19-2026)
+- No: bot 4%, market 13%. [Will Elon Musk post 400-419 tweets from November 13 to November 20, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-13-november-20-2026-400-419)
+- No: bot 22%, market 10%. [Will Bitcoin dip to $61,000 on November 19?](https://polymarket.com/market/will-bitcoin-dip-to-61k-on-november-19-2026)
+- No: bot 38%, market 46%. [Will the price of Bitcoin be above $64,000 on November 20?](https://polymarket.com/market/bitcoin-above-64k-on-november-20-2026)
+- No: bot 15%, market 12%. [Will Bitcoin reach $66,000 on November 19?](https://polymarket.com/market/will-bitcoin-reach-66k-on-november-19-2026)
+- Yes: bot 10%, market 10%. [Will Elon Musk post 340-359 tweets from November 13 to November 20, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-13-november-20-2026-340-359)
+- No: bot 43%, market 50%. [Will CR Flamengo win on 2026-11-21?](https://polymarket.com/market/bra-pal-fla-2026-11-21-fla)
+- Yes: bot 58%, market 82%. [Will FC Barcelona win on 2026-11-22?](https://polymarket.com/market/lal-bar-vil-2026-11-22-bar)
+- No: bot 18%, market 26%. [Will SE Palmeiras win on 2026-11-21?](https://polymarket.com/market/bra-pal-fla-2026-11-21-pal)
+- No: bot 74%, market 14%. [Will xQc finish GTA VI by November 21?](https://polymarket.com/market/will-xqc-finish-gta-vi-by-november-21)
+- Yes: bot 84%, market 94%. [Will the price of Bitcoin be above $58,000 on November 20?](https://polymarket.com/market/bitcoin-above-58k-on-november-20-2026)
+- No: bot 2%, market 30%. [US x Iran Effective Ceasefire by November 22?](https://polymarket.com/market/us-x-iran-effective-ceasefire-by-november-22-20261108)
+- Yes: bot 71%, market 84%. [Israel x Iran ceasefire continues through November 30?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-november-30)
+- No: bot 39%, market 30%. [Will Alexander Zverev win the 2026 Nitto ATP Finals?](https://polymarket.com/market/will-alexander-zverev-win-the-2026-nitto-atp-finals)
+- Yes: bot 34%, market 48%. [Will Carlos Alcaraz win the 2026 Nitto ATP Finals?](https://polymarket.com/market/will-carlos-alcaraz-win-the-2026-nitto-atp-finals)
+- Yes: bot 12%, market 8%. [Will Bitcoin dip to $56,000 November 16-22?](https://polymarket.com/market/will-bitcoin-dip-to-56k-november-16-22-2026)
+- No: bot 12%, market 8%. [Will Bitcoin reach $66,000 November 16-22?](https://polymarket.com/market/will-bitcoin-reach-66k-november-16-22-2026)
+- No: bot 19%, market 8%. [Will Ethereum reach $1,900 November 16-22?](https://polymarket.com/market/will-ethereum-reach-1900-november-16-22-2026)
+- Yes: bot 40%, market 16%. [Will Bitcoin dip to $59,000 on November 20?](https://polymarket.com/market/will-bitcoin-dip-to-59k-on-november-20-2026)
+- Yes: bot 57%, market 42%. [Will Ethereum dip to $1,600 November 16-22?](https://polymarket.com/market/will-ethereum-dip-to-1600-november-16-22-2026)
+- No: bot 18%, market 11%. [Will Bitcoin reach $63,000 on November 20?](https://polymarket.com/market/will-bitcoin-reach-63k-on-november-20-2026)
+- Yes: bot 40%, market 38%. [Will Bitcoin dip to $58,000 on November 20?](https://polymarket.com/market/will-bitcoin-dip-to-58k-on-november-20-2026)
+- No: bot 4%, market 8%. [Will there be no change in Fed interest rates after the December 2026 meeting?](https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635)
+- Yes: bot 64%, market 78%. [Will the price of Bitcoin be above $58,000 on November 21?](https://polymarket.com/market/bitcoin-above-58k-on-november-21-2026)
+- Yes: bot 61%, market 60%. [Will Bitcoin dip to $55,000 by December 31, 2026?](https://polymarket.com/market/will-bitcoin-dip-to-55000-by-december-31-2026-527-627-868-745-188-361-314-673-612-946-821-624-855-557-684-381-884-939-182-939-516)
+- No: bot 52%, market 48%. [Will Chelsea FC win on 2026-11-21?](https://polymarket.com/market/epl-che-lee-2026-11-21-che)
+- No: bot 7%, market 6%. [Will Bitcoin reach $70,000 in November?](https://polymarket.com/market/will-bitcoin-reach-70k-in-november-2026)
+- Yes: bot 70%, market 84%. [Will Real Madrid CF win on 2026-11-21?](https://polymarket.com/market/lal-rea-cel-2026-11-21-rea)
+- Yes: bot 67%, market 70%. [Will SS Lazio win on 2026-11-21?](https://polymarket.com/market/sea-laz-lec-2026-11-21-laz)
+- No: bot 32%, market 18%. [Will Ethereum dip to $1,500 November 16-22?](https://polymarket.com/market/will-ethereum-dip-to-1500-november-16-22-2026)
+- Yes: bot 45%, market 51%. [Will Bitcoin dip to $50,000 by December 31, 2026?](https://polymarket.com/market/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111)
+- No: bot 64%, market 47%. [Will Bitcoin dip to $54,000 November 16-22?](https://polymarket.com/market/will-bitcoin-dip-to-54k-november-16-22-2026)
+- Yes: bot 70%, market 88%. [Will Ethereum dip to $1,500 by December 31, 2026?](https://polymarket.com/market/will-ethereum-dip-to-1500-by-december-31-2026-865-787)
+- Yes: bot 29%, market 51%. [Will the price of Bitcoin be above $56,000 on November 21?](https://polymarket.com/market/bitcoin-above-56k-on-november-21-2026)
+- No: bot 31%, market 30%. [Will Bitcoin dip to $52,000 November 16-22?](https://polymarket.com/market/will-bitcoin-dip-to-52k-november-16-22-2026)
+- Yes: bot 43%, market 49%. [Will the price of Bitcoin be above $56,000 on November 22?](https://polymarket.com/market/bitcoin-above-56k-on-november-22-2026)
+- No: bot 8%, market 5%. [Will Bitcoin reach $64,000 November 16-22?](https://polymarket.com/market/will-bitcoin-reach-64k-november-16-22-2026-from-november-19)
+- No: bot 66%, market 60%. [Will Bitcoin dip to $55,000 in November?](https://polymarket.com/market/will-bitcoin-dip-to-55k-in-november-2026)
+- Yes: bot 8%, market 17%. [Will Kai Cenat finish his GTA VI marathon by November 22?](https://polymarket.com/market/will-kai-cenat-finish-his-gta-vi-marathon-by-november-22)
+- No: bot 10%, market 6%. [Will Bitcoin reach $61,000 on November 21?](https://polymarket.com/market/will-bitcoin-reach-61k-on-november-21-2026)
+- Yes: bot 40%, market 90%. [Will the price of Bitcoin be above $58,000 on November 22?](https://polymarket.com/market/bitcoin-above-58k-on-november-22-2026)
+- No: bot 66%, market 11%. [Will Ethereum reach $1,800 November 16-22?](https://polymarket.com/market/will-ethereum-reach-1800-november-16-22-2026-from-november-19)
+- No: bot 60%, market 28%. [Will CA Paranaense vs. Clube do Remo end in a draw?](https://polymarket.com/market/bra-cap-cre-2026-11-22-draw)
+- No: bot 8%, market 62%. [Will xQc finish GTA VI by November 22, 11:59 AM ET?](https://polymarket.com/market/will-xqc-finish-gta-vi-by-november-22-1159-am-et)
+- Yes: bot 49%, market 64%. [Will Club Atlético de Madrid win on 2026-11-22?](https://polymarket.com/market/lal-get-mad-2026-11-22-mad)
+- No: bot 12%, market 10%. [Will Bitcoin dip to $47,500 in November?](https://polymarket.com/market/will-bitcoin-dip-to-47pt5k-in-november-2026)
+- No: bot 20%, market 12%. [Will Bitcoin reach $62,000 November 16-22?](https://polymarket.com/market/will-bitcoin-reach-62k-november-16-22-2026)
+- Yes: bot 82%, market 93%. [Will the price of Bitcoin be above $54,000 on November 24?](https://polymarket.com/market/bitcoin-above-54k-on-november-24-2026)
+- No: bot 20%, market 39%. [Will xQc finish GTA VI by November 22?](https://polymarket.com/market/will-xqc-finish-gta-vi-by-november-22)
+- No: bot 90%, market 8%. [Will Bitcoin dip to $58,000 on November 22?](https://polymarket.com/market/will-bitcoin-dip-to-58k-on-november-22-2026)
+- No: bot 24%, market 43%. [Will Elon Musk post 65-89 tweets from November 21 to November 23, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-21-november-23-2026-65-89)
+- No: bot 30%, market 14%. [Will Anthropic close below its IPO price by November 23, 2026?](https://polymarket.com/market/will-anthropic-close-below-its-ipo-price-by-november-23-2026)
+- Yes: bot 76%, market 92%. [Will the price of Bitcoin be above $58,000 on November 23?](https://polymarket.com/market/bitcoin-above-58k-on-november-23-2026)
+- Yes: bot 56%, market 64%. [Will the price of Ethereum be above $1,700 on November 23?](https://polymarket.com/market/ethereum-above-1700-on-november-23-2026)
+- Yes: bot 56%, market 94%. [Will xQc finish GTA VI by November 23?](https://polymarket.com/market/will-xqc-finish-gta-vi-by-november-23)
+- No: bot 6%, market 12%. [Will Elon Musk post 115-139 tweets from November 21 to November 23, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-21-november-23-2026-115-139)
+- No: bot 42%, market 40%. [Will Sporting CP win on 2026-11-25?](https://polymarket.com/market/ucl-spo-mnu-2026-11-25-spo)
+- Yes: bot 18%, market 90%. [Will "Raw: 2026 - November 16, 2026" be the #2 US Netflix show this week?](https://polymarket.com/market/will-raw-2026-november-16-2026-be-the-2-us-netflix-show-this-week)
+- Yes: bot 38%, market 60%. [Next White House Press Secretary announced by December 31, 2026?](https://polymarket.com/market/next-white-house-press-secretary-announced-by-december-31-2026)
+- No: bot 16%, market 7%. [Will the price of Bitcoin be between $56,000 and $58,000 on November 23?](https://polymarket.com/market/will-the-price-of-bitcoin-be-between-56000-58000-on-november-23-2026)
+- Yes: bot 56%, market 76%. [Will Como 1907 win on 2026-11-24?](https://polymarket.com/market/ucl-com-aek1-2026-11-24-com)
+- Yes: bot 40%, market 38%. [Will the match end in a draw?](https://polymarket.com/market/crint-nzl-ind-2026-11-18-draw)
+- No: bot 8%, market 5%. [Will the price of Bitcoin be above $64,000 on November 23?](https://polymarket.com/market/bitcoin-above-64k-on-november-23-2026)
+- Yes: bot 17%, market 14%. [Will Bitcoin dip to $45,000 by December 31, 2026?](https://polymarket.com/market/will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573)
+- No: bot 20%, market 24%. [Exact Score: Any Other Score?](https://polymarket.com/market/lal-cel-vil-2026-11-29-exact-score-any-other)
+- No: bot 12%, market 6%. [Will Elon Musk post 260-279 tweets from November 17 to November 24, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-17-november-24-2026-260-279)
+- Yes: bot 40%, market 42%. [Will Brentford FC win on 2026-11-23?](https://polymarket.com/market/epl-bre-eve-2026-11-23-bre)
+- No: bot 38%, market 18%. [Will Bitcoin dip to $59,000 on November 23?](https://polymarket.com/market/will-bitcoin-dip-to-59k-on-november-23-2026)
+- Yes: bot 82%, market 94%. [Will the price of Bitcoin be above $58,000 on November 24?](https://polymarket.com/market/bitcoin-above-58k-on-november-24-2026)
+- Yes: bot 71%, market 84%. [Will Real Madrid CF win on 2026-11-24?](https://polymarket.com/market/ucl-rma-psv-2026-11-24-rma)
+- Yes: bot 57%, market 38%. [Will St. Louis City SC win on 2026-11-23?](https://polymarket.com/market/mls-stl-laf-2026-11-23-stl)
+- Yes: bot 80%, market 90%. [Will FC Barcelona win on 2026-11-25?](https://polymarket.com/market/ucl-sf-fcb-2026-11-25-fcb)
+- Yes: bot 15%, market 8%. [Will Bitcoin reach $64,000 on November 23?](https://polymarket.com/market/will-bitcoin-reach-64k-on-november-23-2026)
+- No: bot 71%, market 80%. [Will the price of Bitcoin be above $60,000 on November 24?](https://polymarket.com/market/bitcoin-above-60k-on-november-24-2026)
+- No: bot 4%, market 14%. [Will Elon Musk post 320-339 tweets from November 17 to November 24, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-17-november-24-2026-320-339)
+- Yes: bot 10%, market 33%. [Will Elon Musk post 280-299 tweets from November 17 to November 24, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-17-november-24-2026-280-299)
+- Yes: bot 71%, market 76%. [Will Real Betis Balompié win on 2026-11-24?](https://polymarket.com/market/ucl-sba-bet-2026-11-24-bet)
+- Yes: bot 31%, market 36%. [Will Anthropic close below its IPO price by November 25, 2026?](https://polymarket.com/market/will-anthropic-close-below-its-ipo-price-by-november-25-2026)
+- No: bot 48%, market 57%. [Will the price of Ethereum be above $1,700 on November 24?](https://polymarket.com/market/ethereum-above-1700-on-november-24-2026)
+- Yes: bot 42%, market 44%. [Will FC Porto win on 2026-11-24?](https://polymarket.com/market/ucl-fey-por-2026-11-24-por)
+- Yes: bot 19%, market 79%. [Jensen Huang admits to another affair with a woman by December 31?](https://polymarket.com/market/jensen-huang-admits-to-another-affair-by-december-31)
+- Yes: bot 72%, market 92%. [Fourth Jensen Huang affair reported by November 30?](https://polymarket.com/market/fourth-jensen-huang-affair-reported-by-november-30)
+- No: bot 48%, market 68%. [Will Arsenal FC win on 2026-11-24?](https://polymarket.com/market/ucl-ars-bvb-2026-11-24-ars)
+- No: bot 12%, market 6%. [Will PSV win on 2026-11-24?](https://polymarket.com/market/ucl-rma-psv-2026-11-24-psv)
+- No: bot 85%, market 5%. [Will Bitcoin dip to $55,000 on November 24?](https://polymarket.com/market/will-bitcoin-dip-to-55k-on-november-24-2026)
+- Yes: bot 55%, market 50%. [Will San Jose Earthquakes win on 2026-11-24?](https://polymarket.com/market/mls-sje-hou-2026-11-24-sje)
+- No: bot 32%, market 12%. [Will Bitcoin dip to $57,000 on November 24?](https://polymarket.com/market/will-bitcoin-dip-to-57k-on-november-24-2026)
+- No: bot 15%, market 8%. [Will Bitcoin reach $62,000 on November 24?](https://polymarket.com/market/will-bitcoin-reach-62k-on-november-24-2026)
+- Yes: bot 52%, market 42%. [Will Yokohama F·Marinos win on 2026-11-25?](https://polymarket.com/market/jap-avi-yom-2026-11-25-yom)
+- Yes: bot 37%, market 40%. [Will Fenerbahçe SK win on 2026-11-25?](https://polymarket.com/market/ucl-shd-fen-2026-11-25-fen)
+- No: bot 31%, market 8%. [Will Elon Musk post <40 tweets from November 23 to November 25, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-23-november-25-2026-0-39)
+- Yes: bot 70%, market 87%. [Will the price of Bitcoin be above $58,000 on November 25?](https://polymarket.com/market/bitcoin-above-58k-on-november-25-2026)
+- No: bot 45%, market 47%. [Will Elon Musk post 40-64 tweets from November 23 to November 25, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-23-november-25-2026-40-64)
+- No: bot 24%, market 21%. [Exact Score: Any Other Score?](https://polymarket.com/market/fl1-sbr-pfc-2026-11-27-exact-score-any-other)
+- No: bot 15%, market 10%. [Will the price of Bitcoin be above $62,000 on November 25?](https://polymarket.com/market/bitcoin-above-62k-on-november-25-2026)
+- No: bot 66%, market 68%. [Will Paris Saint-Germain FC win on 2026-11-25?](https://polymarket.com/market/ucl-psg-rom-2026-11-25-psg)
+- Yes: bot 52%, market 44%. [Will Villarreal CF win on 2026-11-25?](https://polymarket.com/market/ucl-slp-vil-2026-11-25-vil)
+- No: bot 24%, market 7%. [Will Bitcoin dip to $50,000 in November?](https://polymarket.com/market/will-bitcoin-dip-to-50k-in-november-2026)
+- No: bot 46%, market 60%. [Will FC Bayern München win on 2026-11-25?](https://polymarket.com/market/ucl-lil-bay-2026-11-25-bay)
+- No: bot 20%, market 8%. [Will Bitcoin dip to $55,000 on November 25?](https://polymarket.com/market/will-bitcoin-dip-to-55k-on-november-25-2026)
+- Yes: bot 84%, market 91%. [Will the price of Bitcoin be above $56,000 on November 26?](https://polymarket.com/market/bitcoin-above-56k-on-november-26-2026)
+- No: bot 20%, market 6%. [Will Ethereum dip to $1,500 on November 25?](https://polymarket.com/market/will-ethereum-dip-to-1500-on-november-25-2026)
+- No: bot 38%, market 17%. [Will Bitcoin dip to $56,000 on November 25?](https://polymarket.com/market/will-bitcoin-dip-to-56k-on-november-25-2026)
+- No: bot 32%, market 7%. [Will Elon Musk post 220-239 tweets from November 20 to November 27, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-20-november-27-2026-220-239)
+- Yes: bot 18%, market 93%. [Will TheBurntPeanut finish GTA VI by November 26?](https://polymarket.com/market/will-theburntpeanut-finish-gta-vi-by-november-26)
+- Yes: bot 20%, market 46%. [Will Bitcoin reach $60,000 on November 25?](https://polymarket.com/market/will-bitcoin-reach-60k-on-november-25-2026)
+- No: bot 12%, market 8%. [Will Bitcoin reach $62,000 on November 25?](https://polymarket.com/market/will-bitcoin-reach-62k-on-november-25-2026)
+- Yes: bot 44%, market 88%. [Will the price of Bitcoin be above $58,000 on November 26?](https://polymarket.com/market/bitcoin-above-58k-on-november-26-2026)
+- No: bot 14%, market 5%. [Will the price of Ethereum be above $1,800 on November 26?](https://polymarket.com/market/ethereum-above-1800-on-november-26-2026)
+- No: bot 26%, market 9%. [Will the price of Bitcoin be between $56,000 and $58,000 on November 26?](https://polymarket.com/market/will-the-price-of-bitcoin-be-between-56000-58000-on-november-26-2026)
+- Yes: bot 18%, market 10%. [Will Elon Musk post 240-259 tweets from November 20 to November 27, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-20-november-27-2026-240-259)
+- No: bot 15%, market 20%. [Exact Score: Any Other Score?](https://polymarket.com/market/itsb-pal-ben-2026-11-28-exact-score-any-other)
+- No: bot 43%, market 34%. [Will Olympiakós SFP win on 2026-11-26?](https://polymarket.com/market/uel-oly-mil1-2026-11-26-oly)
+- Yes: bot 47%, market 46%. [Will AFC Bournemouth win on 2026-11-26?](https://polymarket.com/market/uel-cel1-bou-2026-11-26-bou)
+- No: bot 15%, market 12%. [Will the price of Bitcoin be above $62,000 on November 26?](https://polymarket.com/market/bitcoin-above-62k-on-november-26-2026)
+- No: bot 16%, market 10%. [Will the price of Ethereum be above $1,800 on November 27?](https://polymarket.com/market/ethereum-above-1800-on-november-27-2026)
+- No: bot 8%, market 11%. [Will Puma Shen win the 2026 Taipei Mayoral Election by 8% or more?](https://polymarket.com/market/will-puma-shen-win-the-2026-taipei-mayoral-election-8-or-more-20261103233704877)
+- No: bot 35%, market 68%. [Will Su Chiao-hui win the next New Taipei Mayor election?](https://polymarket.com/market/will-su-chiao-hui-win-the-next-new-taipei-mayor-election-20260813125857202)
+- Yes: bot 56%, market 32%. [Will Lee Shu-chuan win the next New Taipei Mayor election?](https://polymarket.com/market/will-lee-shu-chuan-win-the-next-new-taipei-mayor-election-20260813125857201)
+- No: bot 37%, market 51%. [Will the price of Bitcoin be between $60,000 and $62,000 on November 27?](https://polymarket.com/market/will-the-price-of-bitcoin-be-between-60000-62000-on-november-27-2026)
+- Yes: bot 80%, market 80%. [Will Lai Jui-lung win the next Kaohsiung Mayor election?](https://polymarket.com/market/will-lai-jui-lung-win-the-next-kaohsiung-mayor-election-20260813125857602)
+- No: bot 71%, market 17%. [Will it be confirmed that a software or configuration error caused the FAA's nationwide ground stop on November 13?](https://polymarket.com/market/faa-ground-stop-cause-software-or-configuration-error)
+- No: bot 19%, market 24%. [Will PSOE win the most seats in the 2026 Spanish general election?](https://polymarket.com/market/will-psoe-win-the-most-seats-in-the-2026-spanish-general-election)
+- No: bot 17%, market 18%. [Exact Score: Any Other Score?](https://polymarket.com/market/itsb-are-pis-2026-11-29-exact-score-any-other)
+- No: bot 20%, market 19%. [Exact Score: Any Other Score?](https://polymarket.com/market/es2-cad-cor-2026-11-29-exact-score-any-other)
+- Yes: bot 36%, market 36%. [Will Nottingham Forest FC win on 2026-11-27?](https://polymarket.com/market/epl-not-che-2026-11-27-not)
+- No: bot 32%, market 34%. [Will Chelsea FC win on 2026-11-27?](https://polymarket.com/market/epl-not-che-2026-11-27-che)
+- No: bot 32%, market 24%. [Will Bitcoin reach $62,500 in November?](https://polymarket.com/market/will-bitcoin-reach-62pt5k-in-november-2026-from-november-23)
+- No: bot 16%, market 9%. [Will Huang Shih-chieh win the next Taoyuan Mayor election?](https://polymarket.com/market/will-huang-shih-chieh-win-the-next-taoyuan-mayor-election-20260813125857302)
+- No: bot 42%, market 44%. [Will Manchester United FC win on 2026-11-28?](https://polymarket.com/market/epl-mun-bre-2026-11-28-mun)
+- Yes: bot 72%, market 90%. [Will Chang San-cheng win the next Taoyuan Mayor election?](https://polymarket.com/market/will-chang-san-cheng-win-the-next-taoyuan-mayor-election-20260813125857301)
+- No: bot 39%, market 6%. [Will Johnny Chiang win the next Taichung Mayor election?](https://polymarket.com/market/will-johnny-chiang-win-the-next-taichung-mayor-election-20260813125857401)
+- Yes: bot 32%, market 94%. [Will Ho Hsin-chun win the next Taichung Mayor election?](https://polymarket.com/market/will-ho-hsin-chun-win-the-next-taichung-mayor-election-20260813125857402)
+- Yes: bot 74%, market 74%. [Will PP win the most seats in the 2026 Spanish general election?](https://polymarket.com/market/will-pp-win-the-most-seats-in-the-2026-spanish-general-election)
+- No: bot 21%, market 25%. [Exact Score: Any Other Score?](https://polymarket.com/market/por-scb-aro-2026-12-05-exact-score-any-other)
+- No: bot 36%, market 38%. [Will FK Zemun vs. FK Radnicki 1923 Kragujevac end in a draw?](https://polymarket.com/market/srb-zem-rkg-2026-11-28-draw)
+- Yes: bot 22%, market 56%. [Will POFC Botev Vratsa vs. PFC Ludogorets 1945 Razgrad end in a draw?](https://polymarket.com/market/bul-bvr-lud-2026-11-28-draw)
+- No: bot 18%, market 20%. [Exact Score: Any Other Score?](https://polymarket.com/market/epl-bre-mac-2026-12-05-exact-score-any-other)
+- No: bot 29%, market 18%. [Exact Score: Any Other Score?](https://polymarket.com/market/fl1-rcl-hac-2026-12-05-exact-score-any-other)
+- No: bot 12%, market 9%. [Will Ethereum dip to $1,500 in November?](https://polymarket.com/market/will-ethereum-dip-to-1500-in-november-2026)
+- No: bot 30%, market 9%. [Will Bitcoin dip to $56,000 on November 29?](https://polymarket.com/market/will-bitcoin-dip-to-56k-on-november-29-2026)
+- No: bot 12%, market 10%. [Will Bitcoin reach $62,000 November 23-29?](https://polymarket.com/market/will-bitcoin-reach-62k-november-23-29-2026-from-november-27)
+- No: bot 24%, market 8%. [Will Elon Musk post 140-164 tweets from November 28 to November 30, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-28-november-30-2026-140-164)
+- No: bot 34%, market 14%. [Will Bitcoin dip to $57,500 in November?](https://polymarket.com/market/will-bitcoin-dip-to-57pt5k-in-november-2026-from-november-25)
+- No: bot 16%, market 30%. [Will Elon Musk post 300-319 tweets from November 24 to December 1, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-24-december-1-2026-300-319)
+- No: bot 9%, market 5%. [Will the price of Bitcoin be above $64,000 on November 30?](https://polymarket.com/market/bitcoin-above-64k-on-november-30-2026)
+- Yes: bot 75%, market 92%. [Will the price of Bitcoin be above $58,000 on November 30?](https://polymarket.com/market/bitcoin-above-58k-on-november-30-2026)
+- Yes: bot 57%, market 88%. [Will Javokhir Sindarov win the 2026 World Chess Championship?](https://polymarket.com/market/will-javokhir-sindarov-win-the-2026-world-chess-championship)
+- No: bot 2%, market 5%. [Will Elon Musk post 165-189 tweets from November 28 to November 30, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-28-november-30-2026-165-189)
+- Yes: bot 81%, market 84%. [Will the price of Bitcoin be above $58,000 on December 1?](https://polymarket.com/market/bitcoin-above-58k-on-december-1-2026)
+- No: bot 10%, market 11%. [Will the price of Bitcoin be above $62,000 on November 30?](https://polymarket.com/market/bitcoin-above-62k-on-november-30-2026)
+- No: bot 8%, market 8%. [Will India win?](https://polymarket.com/market/crint-nzl-ind-2026-11-26-ind)
+- Yes: bot 55%, market 52%. [Will Atalanta BC win on 2026-11-30?](https://polymarket.com/market/sea-lec-ata-2026-11-30-ata)
+- No: bot 22%, market 22%. [Will Ethereum dip to $1,600 in November?](https://polymarket.com/market/will-ethereum-dip-to-1600-in-november-2026-from-november-21)
+- No: bot 58%, market 45%. [Will AFC Bournemouth win on 2026-12-02?](https://polymarket.com/market/epl-bou-bri-2026-12-02-bou)
+- No: bot 21%, market 5%. [Will Bitcoin dip to $56,000 on November 30?](https://polymarket.com/market/will-bitcoin-dip-to-56k-on-november-30-2026)
+- Yes: bot 88%, market 93%. [Will the price of Bitcoin be above $56,000 on December 1?](https://polymarket.com/market/bitcoin-above-56k-on-december-1-2026)
+- No: bot 32%, market 30%. [Will Bitcoin reach $61,000 on November 30?](https://polymarket.com/market/will-bitcoin-reach-61k-on-november-30-2026)
+- No: bot 25%, market 5%. [Will the highest temperature in Seoul (Incheon) be 14°C on December 1?](https://polymarket.com/market/highest-temperature-in-seoul-on-december-1-2026-14c)
+- No: bot 25%, market 14%. [Will Club Atlético de Madrid win on 2026-12-02?](https://polymarket.com/market/lal-bar-mad-2026-12-02-mad)
+- No: bot 20%, market 14%. [Will Real Sociedad de Fútbol win on 2026-12-02?](https://polymarket.com/market/lal-rso-rea-2026-12-02-rso)
+- Yes: bot 56%, market 92%. [Will the match end in a draw?](https://polymarket.com/market/crint-nzl-ind-2026-11-26-draw)
+- Yes: bot 62%, market 95%. [Will the highest temperature in Seoul (Incheon) be 13°C on December 1?](https://polymarket.com/market/highest-temperature-in-seoul-on-december-1-2026-13c)
+- Yes: bot 62%, market 66%. [Will Real Madrid CF win on 2026-12-02?](https://polymarket.com/market/lal-rso-rea-2026-12-02-rea)
+- No: bot 4%, market 6%. [Will Donald Trump be TIME Person of the Year 2026?](https://polymarket.com/market/will-donald-trump-be-time-person-of-the-year-2026)
+- No: bot 14%, market 7%. [Will Elon Musk post <40 tweets from November 30 to December 2, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-30-december-2-2026-0-39)
+- No: bot 22%, market 18%. [Will the price of Ethereum be above $1,700 on December 1?](https://polymarket.com/market/ethereum-above-1700-on-december-1-2026)
+- No: bot 14%, market 10%. [Will Hertha BSC win on 2026-12-01?](https://polymarket.com/market/dfb-bay-ber-2026-12-01-ber)
+- Yes: bot 62%, market 60%. [Will the price of Bitcoin be above $60,000 on December 1?](https://polymarket.com/market/bitcoin-above-60k-on-december-1-2026)
+- Yes: bot 80%, market 94%. [Will the price of Ethereum be above $1,600 on December 2?](https://polymarket.com/market/ethereum-above-1600-on-december-2-2026)
+- Yes: bot 74%, market 90%. [Will the price of Bitcoin be above $58,000 on December 2?](https://polymarket.com/market/bitcoin-above-58k-on-december-2-2026)
+- No: bot 28%, market 50%. [Will Nottingham Forest FC win on 2026-12-02?](https://polymarket.com/market/epl-hul-not-2026-12-02-not)
+- No: bot 40%, market 28%. [Will Elon Musk post 40-64 tweets from November 30 to December 2, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-30-december-2-2026-40-64)
+- No: bot 22%, market 9%. [Will Bitcoin dip to $58,000 on December 1?](https://polymarket.com/market/will-bitcoin-dip-to-58k-on-december-1-2026)
+- No: bot 18%, market 9%. [Will the price of Bitcoin be above $64,000 on December 2?](https://polymarket.com/market/bitcoin-above-64k-on-december-2-2026)
+- No: bot 41%, market 38%. [Will Bitcoin dip to $59,000 on December 1?](https://polymarket.com/market/will-bitcoin-dip-to-59k-on-december-1-2026)
+- No: bot 34%, market 30%. [Will the price of Ethereum be above $1,700 on December 2?](https://polymarket.com/market/ethereum-above-1700-on-december-2-2026)
+- No: bot 70%, market 38%. [Will TIME’s 2026 Person of the Year fall under Democrats / Midterms?](https://polymarket.com/market/will-times-2026-person-of-the-year-fall-under-democrats-midterms)
+- No: bot 23%, market 34%. [Will Manchester United FC win on 2026-12-02?](https://polymarket.com/market/epl-new-mun-2026-12-02-mun)
+- Yes: bot 56%, market 40%. [Will Newcastle United FC win on 2026-12-02?](https://polymarket.com/market/epl-new-mun-2026-12-02-new)
+- No: bot 54%, market 48%. [Will Arsenal FC win on 2026-12-02?](https://polymarket.com/market/epl-bre-ars-2026-12-02-ars)
+- No: bot 22%, market 26%. [Will Elon Musk post 320-339 tweets from November 27 to December 4, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-27-december-4-2026-320-339)
+- No: bot 18%, market 22%. [Will Mirassol FC win on 2026-12-02?](https://polymarket.com/market/bra-gre-mir-2026-12-02-mir)
+- No: bot 29%, market 26%. [Will Grêmio FBPA vs. Mirassol FC end in a draw?](https://polymarket.com/market/bra-gre-mir-2026-12-02-draw)
+- Yes: bot 60%, market 46%. [Will Cruzeiro EC win on 2026-12-02?](https://polymarket.com/market/bra-cru-int-2026-12-02-cru)
+- No: bot 22%, market 9%. [Will Bitcoin dip to $57,000 on December 2?](https://polymarket.com/market/will-bitcoin-dip-to-57k-on-december-2-2026)
+- No: bot 78%, market 82%. [Will the price of Bitcoin be above $58,000 on December 3?](https://polymarket.com/market/bitcoin-above-58k-on-december-3-2026)
+- No: bot 40%, market 30%. [Will Bitcoin dip to $58,000 on December 2?](https://polymarket.com/market/will-bitcoin-dip-to-58k-on-december-2-2026)
+- Yes: bot 74%, market 91%. [Will the price of Ethereum be above $1,600 on December 3?](https://polymarket.com/market/ethereum-above-1600-on-december-3-2026)
+- No: bot 16%, market 31%. [Will the highest temperature in Seoul (Incheon) be 13°C on December 3?](https://polymarket.com/market/highest-temperature-in-seoul-on-december-3-2026-13c)
+- No: bot 36%, market 30%. [Will the highest temperature in Busan be 20°C on December 3?](https://polymarket.com/market/highest-temperature-in-busan-on-december-3-2026-20c)
+- No: bot 24%, market 5%. [Will the lowest temperature in Hong Kong be 21°C on December 3?](https://polymarket.com/market/lowest-temperature-in-hong-kong-on-december-3-2026-21c)
+- No: bot 21%, market 7%. [Will Elon Musk post 300-319 tweets from November 27 to December 4, 2026?](https://polymarket.com/market/elon-musk-of-tweets-november-27-december-4-2026-300-319)
+- Yes: bot 89%, market 92%. [US x Iran effective ceasefire continues through December 3, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-3-20261130)
+- No: bot 20%, market 8%. [Will the price of Bitcoin be between $56,000 and $58,000 on December 3?](https://polymarket.com/market/will-the-price-of-bitcoin-be-between-56000-58000-on-december-3-2026)
+- No: bot 42%, market 50%. [Will Deportivo Alavés win on 2026-12-04?](https://polymarket.com/market/lal-ala-esp-2026-12-04-ala)
+- No: bot 7%, market 6%. [Will RC Celta de Vigo win on 2026-12-05?](https://polymarket.com/market/lal-bar-cel-2026-12-05-cel)
+- No: bot 54%, market 55%. [Will Tottenham Hotspur FC win on 2026-12-03?](https://polymarket.com/market/epl-tot-ful-2026-12-03-tot)
+- Yes: bot 57%, market 86%. [Will FC Barcelona win on 2026-12-05?](https://polymarket.com/market/lal-bar-cel-2026-12-05-bar)
+- No: bot 16%, market 16%. [Will TIME’s 2026 Person of the Year fall under Iran / Middle East?](https://polymarket.com/market/will-times-2026-person-of-the-year-fall-under-iran-middle-east)
+- Yes: bot 89%, market 95%. [Will Jensen Huang say "National Security" during his Senate hearing?](https://polymarket.com/market/will-jensen-huang-say-national-security-during-his-senate-hearing)
+- No: bot 64%, market 87%. [Will the price of Bitcoin be above $56,000 on December 4?](https://polymarket.com/market/bitcoin-above-56k-on-december-4-2026)
+- No: bot 29%, market 17%. [Will the highest temperature in Munich be -2°C or below on December 4?](https://polymarket.com/market/highest-temperature-in-munich-on-december-4-2026-neg-2corbelow)
+- Yes: bot 25%, market 6%. [Will Bitcoin dip to $53,000 on December 3?](https://polymarket.com/market/will-bitcoin-dip-to-53k-on-december-3-2026)
+- No: bot 35%, market 56%. [Will the price of Ethereum be above $1,600 on December 4?](https://polymarket.com/market/ethereum-above-1600-on-december-4-2026)
+- No: bot 86%, market 87%. [Will the price of Bitcoin be above $54,000 on December 4?](https://polymarket.com/market/bitcoin-above-54k-on-december-4-2026)
+- Yes: bot 11%, market 6%. [Will Bitcoin dip to $52,000 on December 3?](https://polymarket.com/market/will-bitcoin-dip-to-52k-on-december-3-2026)
+- No: bot 10%, market 9%. [Will Bitcoin reach $61,000 on December 3?](https://polymarket.com/market/will-bitcoin-reach-61k-on-december-3-2026)
+- Yes: bot 45%, market 27%. [Will Bitcoin dip to $55,000 on December 3?](https://polymarket.com/market/will-bitcoin-dip-to-55k-on-december-3-2026)
+- No: bot 62%, market 82%. [Will the price of Ethereum be above $1,500 on December 5?](https://polymarket.com/market/ethereum-above-1500-on-december-5-2026)
+- No: bot 9%, market 8%. [Will Bitcoin reach $60,000 on December 3?](https://polymarket.com/market/will-bitcoin-reach-60k-on-december-3-2026)
+- Yes: bot 30%, market 13%. [Will Bitcoin dip to $50,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-dip-to-50k-november-30-december-6-2026)
+- Yes: bot 35%, market 38%. [Will Ethereum dip to $1,250 by December 31, 2026?](https://polymarket.com/market/will-ethereum-dip-to-1250-by-december-31-2026-from-june-8)
+- No: bot 80%, market 8%. [Will Bitcoin reach $59,000 on December 3?](https://polymarket.com/market/will-bitcoin-reach-59k-on-december-3-2026)
+- Yes: bot 47%, market 75%. [Will Bitcoin dip to $51,000 on December 3?](https://polymarket.com/market/will-bitcoin-dip-to-51k-on-december-3-2026)
+- No: bot 40%, market 31%. [Will the price of Bitcoin be less than $50,000 on December 4?](https://polymarket.com/market/will-the-price-of-bitcoin-be-less-than-50000-on-december-4-2026)
+- No: bot 29%, market 27%. [Will the price of Bitcoin be between $52,000 and $54,000 on December 4?](https://polymarket.com/market/will-the-price-of-bitcoin-be-between-52000-54000-on-december-4-2026)
+- Yes: bot 79%, market 80%. [Will Bitcoin dip to $50,000 in December?](https://polymarket.com/market/will-bitcoin-dip-to-50k-in-december-2026)
+- No: bot 8%, market 5%. [Will Bitcoin reach $62,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-reach-62k-november-30-december-6-2026)
+- Yes: bot 56%, market 77%. [Will the price of Bitcoin be above $50,000 on December 4?](https://polymarket.com/market/bitcoin-above-50k-on-december-4-2026)
+- No: bot 36%, market 50%. [Will Arsenal FC win on 2026-12-06?](https://polymarket.com/market/epl-tot-ars-2026-12-06-ars)
+- Yes: bot 78%, market 95%. [Will the price of Ethereum be above $1,500 on December 4?](https://polymarket.com/market/ethereum-above-1500-on-december-4-2026)
+- No: bot 9%, market 5%. [Will SC Paderborn 07 win on 2026-12-04?](https://polymarket.com/market/bun-bay-scp-2026-12-04-scp)
+- No: bot 56%, market 70%. [Will the price of Bitcoin be above $50,000 on December 5?](https://polymarket.com/market/bitcoin-above-50k-on-december-5-2026)
+- Yes: bot 24%, market 17%. [Will Ethereum dip to $1,400 November 30-December 6?](https://polymarket.com/market/will-ethereum-dip-to-1400-november-30-december-6-2026)
+- No: bot 7%, market 8%. [Will Bitcoin reach $60,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-reach-60k-november-30-december-6-2026-from-december-2)
+- Yes: bot 36%, market 52%. [Will Bitcoin dip to $48,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-dip-to-48k-november-30-december-6-2026)
+- Yes: bot 16%, market 22%. [Will Bitcoin dip to $45,000 on December 4?](https://polymarket.com/market/will-bitcoin-dip-to-45k-on-december-4-2026)
+- No: bot 28%, market 22%. [Will Bitcoin reach $56,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-reach-56k-november-30-december-6-2026)
+- No: bot 3%, market 6%. [Will Bitcoin reach $57,000 on December 4?](https://polymarket.com/market/will-bitcoin-reach-57k-on-december-4-2026)
+- Yes: bot 18%, market 7%. [Will Bitcoin dip to $46,000 on December 4?](https://polymarket.com/market/will-bitcoin-dip-to-46k-on-december-4-2026)
+- No: bot 6%, market 6%. [Will Bitcoin reach $58,000 on December 4?](https://polymarket.com/market/will-bitcoin-reach-58k-on-december-4-2026)
+- No: bot 12%, market 6%. [Will the price of Bitcoin be above $54,000 on December 5?](https://polymarket.com/market/bitcoin-above-54k-on-december-5-2026)
+- No: bot 28%, market 32%. [Will Stoke City FC vs. Queens Park Rangers FC end in a draw?](https://polymarket.com/market/elc-sto-qpr-2026-12-05-draw)
+- No: bot 51%, market 68%. [Will Como 1907 win on 2026-12-05?](https://polymarket.com/market/sea-mon-com-2026-12-05-com)
+- Yes: bot 24%, market 10%. [Will Bitcoin dip to $42,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-dip-to-42k-november-30-december-6-2026)
+- Yes: bot 36%, market 32%. [Will Bitcoin dip to $44,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-dip-to-44k-november-30-december-6-2026)
+- Yes: bot 75%, market 95%. [Israel x Iran ceasefire continues through December 6?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-6)
+- No: bot 42%, market 67%. [Will the price of Ethereum be above $1,400 on December 5?](https://polymarket.com/market/ethereum-above-1400-on-december-5-2026)
+- No: bot 39%, market 41%. [Will Bitcoin dip to $40,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-dip-to-40k-november-30-december-6-2026)
+- No: bot 31%, market 28%. [Will Elon Musk post 65-89 tweets from December 3 to December 5, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-3-december-5-2026-65-89)
+- No: bot 9%, market 7%. [Will the price of Bitcoin be above $50,000 on December 6?](https://polymarket.com/market/bitcoin-above-50k-on-december-6-2026)
+- Yes: bot 20%, market 19%. [Will Elon Musk post 115-139 tweets from December 3 to December 5, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-3-december-5-2026-115-139)
+- No: bot 12%, market 8%. [Will Bitcoin reach $52,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-reach-52k-november-30-december-6-2026)
+- No: bot 18%, market 6%. [Will Ethereum dip to $1,100 November 30-December 6?](https://polymarket.com/market/will-ethereum-dip-to-1100-november-30-december-6-2026)
+- Yes: bot 62%, market 81%. [Will the price of Ethereum be above $1,300 on December 7?](https://polymarket.com/market/ethereum-above-1300-on-december-7-2026)
+- No: bot 18%, market 6%. [Will Bitcoin dip to $37,000 on December 5?](https://polymarket.com/market/will-bitcoin-dip-to-37k-on-december-5-2026)
+- No: bot 24%, market 8%. [Will Bitcoin dip to $39,000 on December 5?](https://polymarket.com/market/will-bitcoin-dip-to-39k-on-december-5-2026)
+- No: bot 22%, market 11%. [Will Ethereum dip to $1,200 November 30-December 6?](https://polymarket.com/market/will-ethereum-dip-to-1200-november-30-december-6-2026)
+- Yes: bot 85%, market 53%. [US x Iran effective ceasefire continues through December 7, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-7-20261130)
+- No: bot 15%, market 6%. [Will Bitcoin reach $49,000 on December 5?](https://polymarket.com/market/will-bitcoin-reach-49k-on-december-5-2026)
+- Yes: bot 36%, market 44%. [Will Bitcoin dip to $41,000 on December 5?](https://polymarket.com/market/will-bitcoin-dip-to-41k-on-december-5-2026)
+- No: bot 16%, market 20%. [Will the price of Bitcoin be above $48,000 on December 7?](https://polymarket.com/market/bitcoin-above-48k-on-december-7-2026)
+- Yes: bot 19%, market 21%. [Will the price of Ethereum be above $1,400 on December 6?](https://polymarket.com/market/ethereum-above-1400-on-december-6-2026)
+- No: bot 20%, market 14%. [Will Elon Musk post 280-299 tweets from December 1 to December 8, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-1-december-8-2026-280-299)
+- No: bot 6%, market 7%. [Will the price of Bitcoin be above $50,000 on December 7?](https://polymarket.com/market/bitcoin-above-50k-on-december-7-2026)
+- No: bot 44%, market 52%. [Will Paris Saint-Germain FC win on 2026-12-08?](https://polymarket.com/market/ucl-ast-psg-2026-12-08-psg)
+- No: bot 10%, market 6%. [Will the price of Ethereum be above $1,500 on December 6?](https://polymarket.com/market/ethereum-above-1500-on-december-6-2026)
+- Yes: bot 33%, market 52%. [Will FC Barcelona win on 2026-12-08?](https://polymarket.com/market/ucl-fcb-mnc-2026-12-08-fcb)
+- No: bot 20%, market 7%. [Will Bitcoin dip to $38,000 on December 6?](https://polymarket.com/market/will-bitcoin-dip-to-38k-on-december-6-2026)
+- No: bot 34%, market 8%. [Will Bitcoin dip to $40,000 on December 6?](https://polymarket.com/market/will-bitcoin-dip-to-40k-on-december-6-2026)
+- No: bot 29%, market 10%. [Will Bitcoin dip to $42,000 November 30-December 6?](https://polymarket.com/market/will-bitcoin-dip-to-42k-november-30-december-6-2026-from-december-5)
+- Yes: bot 76%, market 86%. [Will Microstrategy announce a Bitcoin purchase December 1-7?](https://polymarket.com/market/will-microstrategy-announce-a-bitcoin-purchase-december-1-7-2026)
+- No: bot 24%, market 36%. [Will Elon Musk post 320-339 tweets from December 1 to December 8, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-1-december-8-2026-320-339)
+- No: bot 18%, market 16%. [Will the price of Ethereum be above $1,500 on December 7?](https://polymarket.com/market/ethereum-above-1500-on-december-7-2026)
+- No: bot 14%, market 12%. [Exact Score: Sevilla FC 1 - 0 Málaga CF?](https://polymarket.com/market/lal-sev-mala-2026-12-07-exact-score-1-0)
+- No: bot 27%, market 22%. [Will FC Barcelona vs. Manchester City FC end in a draw?](https://polymarket.com/market/ucl-fcb-mnc-2026-12-08-draw)
+- No: bot 20%, market 6%. [Will Bitcoin dip to $43,000 on December 7?](https://polymarket.com/market/will-bitcoin-dip-to-43k-on-december-7-2026)
+- No: bot 25%, market 16%. [Will Bitcoin reach $52,000 on December 7?](https://polymarket.com/market/will-bitcoin-reach-52k-on-december-7-2026)
+- No: bot 26%, market 6%. [Will Bitcoin dip to $44,000 on December 7?](https://polymarket.com/market/will-bitcoin-dip-to-44k-on-december-7-2026)
+- Yes: bot 95%, market 60%. [Will Bitcoin dip to $47,000 on December 7?](https://polymarket.com/market/will-bitcoin-dip-to-47k-on-december-7-2026)
+- No: bot 13%, market 5%. [Will Bitcoin dip to $41,000 on December 7?](https://polymarket.com/market/will-bitcoin-dip-to-41k-on-december-7-2026)
+- No: bot 20%, market 30%. [Will Elon Musk post 340-359 tweets from December 1 to December 8, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-1-december-8-2026-340-359)
+- No: bot 20%, market 13%. [Will the price of Bitcoin be above $50,000 on December 8?](https://polymarket.com/market/bitcoin-above-50k-on-december-8-2026)
+- Yes: bot 74%, market 83%. [Will the price of Ethereum be above $1,400 on December 8?](https://polymarket.com/market/ethereum-above-1400-on-december-8-2026)
+- No: bot 31%, market 34%. [Will Vitality Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-vitality-win-the-pgl-major-singapore-2026-1793811600000)
+- No: bot 38%, market 30%. [Will Manchester City FC win on 2026-12-08?](https://polymarket.com/market/ucl-fcb-mnc-2026-12-08-mnc)
+- No: bot 14%, market 13%. [Will Elon Musk post 400-419 tweets from December 1 to December 8, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-1-december-8-2026-400-419)
+- No: bot 39%, market 50%. [Will Manchester United FC win on 2026-12-08?](https://polymarket.com/market/ucl-mnu-rbl-2026-12-08-mnu)
+- No: bot 30%, market 26%. [Will Aston Villa FC win on 2026-12-08?](https://polymarket.com/market/ucl-ast-psg-2026-12-08-ast)
+- Yes: bot 12%, market 6%. [Will SK Slavia Praha win on 2026-12-08?](https://polymarket.com/market/ucl-bay-slp-2026-12-08-slp)
+- No: bot 74%, market 84%. [Will FC Bayern München win on 2026-12-08?](https://polymarket.com/market/ucl-bay-slp-2026-12-08-bay)
+- Yes: bot 48%, market 88%. [Will Bitcoin reach $48,000 on December 8?](https://polymarket.com/market/will-bitcoin-reach-48k-on-december-8-2026)
+- No: bot 41%, market 32%. [Will Bitcoin dip to $46,000 on December 8?](https://polymarket.com/market/will-bitcoin-dip-to-46k-on-december-8-2026)
+- Yes: bot 21%, market 18%. [Will the price of Bitcoin be above $50,000 on December 9?](https://polymarket.com/market/bitcoin-above-50k-on-december-9-2026)
+- No: bot 6%, market 7%. [Will Elon Musk post 165-189 tweets from December 7 to December 9, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-7-december-9-2026-165-189)
+- Yes: bot 30%, market 44%. [Will Athletic Club win on 2026-10-10?](https://polymarket.com/market/lal-ray-bil-2026-10-10-bil)
+- No: bot 24%, market 8%. [Will Bitcoin dip to $44,000 on December 8?](https://polymarket.com/market/will-bitcoin-dip-to-44k-on-december-8-2026)
+- No: bot 16%, market 7%. [Will Bitcoin reach $51,000 on December 8?](https://polymarket.com/market/will-bitcoin-reach-51k-on-december-8-2026)
+- Yes: bot 34%, market 32%. [Will Real Madrid CF win on 2026-12-09?](https://polymarket.com/market/ucl-ars-rma-2026-12-09-rma)
+- No: bot 4%, market 17%. [Will the Swiss National Bank increase the SNB policy rate by 25 bps at the December meeting?](https://polymarket.com/market/will-the-swiss-national-bank-increase-the-snb-policy-rate-by-25-bps-at-the-december-meeting)
+- No: bot 28%, market 22%. [Will Bitcoin reach $50,000 on December 8?](https://polymarket.com/market/will-bitcoin-reach-50k-on-december-8-2026)
+- Yes: bot 34%, market 32%. [Will Elon Musk post 90-114 tweets from December 7 to December 9, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-7-december-9-2026-90-114)
+- No: bot 29%, market 24%. [Will Arsenal FC vs. Real Madrid CF end in a draw?](https://polymarket.com/market/ucl-ars-rma-2026-12-09-draw)
+- Yes: bot 78%, market 79%. [Next Israeli government formed by December 10, 2026?](https://polymarket.com/market/next-israeli-government-formed-by-december-10-2026)
+- Yes: bot 88%, market 86%. [Will the Swiss National Bank make no change to the SNB policy rate at the December meeting?](https://polymarket.com/market/will-the-swiss-national-bank-make-no-change-to-the-snb-policy-rate-at-the-december-meeting)
+- No: bot 42%, market 38%. [Will Real Betis Balompié win on 2026-12-09?](https://polymarket.com/market/ucl-bet-com-2026-12-09-bet)
+- No: bot 48%, market 50%. [Will Club Atlético de Madrid win on 2026-12-09?](https://polymarket.com/market/ucl-psv-atm-2026-12-09-atm)
+- No: bot 29%, market 28%. [Will James Talarico be TIME Person of the Year 2026?](https://polymarket.com/market/will-james-talarico-be-time-person-of-the-year-2026)
+- Yes: bot 88%, market 85%. [Next Israeli government formed by December 11, 2026?](https://polymarket.com/market/next-israeli-government-formed-by-december-11-2026)
+- No: bot 32%, market 7%. [Will Bitcoin dip to $43,000 on December 9?](https://polymarket.com/market/will-bitcoin-dip-to-43k-on-december-9-2026)
+- No: bot 37%, market 48%. [Will VfB Stuttgart win on 2026-12-09?](https://polymarket.com/market/ucl-stu-lil-2026-12-09-stu)
+- No: bot 41%, market 42%. [Will Arsenal FC win on 2026-12-09?](https://polymarket.com/market/ucl-ars-rma-2026-12-09-ars)
+- Yes: bot 58%, market 90%. [Will Marco Chiesa win the Swiss Federal Council by-election?](https://polymarket.com/market/will-marco-chiesa-win-the-swiss-federal-council-by-election)
+- Yes: bot 20%, market 20%. [Will Bitcoin reach $51,000 on December 9?](https://polymarket.com/market/will-bitcoin-reach-51k-on-december-9-2026)
+- No: bot 15%, market 6%. [Will Bitcoin dip to $44,000 on December 9?](https://polymarket.com/market/will-bitcoin-dip-to-44k-on-december-9-2026)
+- No: bot 20%, market 8%. [Will the price of Bitcoin be above $52,000 on December 10?](https://polymarket.com/market/bitcoin-above-52k-on-december-10-2026)
+- No: bot 24%, market 8%. [Will Bitcoin dip to $45,000 on December 9?](https://polymarket.com/market/will-bitcoin-dip-to-45k-on-december-9-2026)
+- No: bot 22%, market 30%. [Will the price of Bitcoin be above $50,000 on December 10?](https://polymarket.com/market/bitcoin-above-50k-on-december-10-2026)
+- No: bot 6%, market 8%. [Will Elon Musk post 440-459 tweets from December 4 to December 11, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-4-december-11-2026-440-459)
+- No: bot 18%, market 6%. [Will the price of Ethereum be above $1,600 on December 10?](https://polymarket.com/market/ethereum-above-1600-on-december-10-2026)
+- No: bot 78%, market 88%. [Will the price of Bitcoin be above $48,000 on December 10?](https://polymarket.com/market/bitcoin-above-48k-on-december-10-2026)
+- No: bot 88%, market 94%. [Will Zohran Mamdani be TIME Person of the Year 2026?](https://polymarket.com/market/will-zohran-mamdani-be-time-person-of-the-year-2026)
+- No: bot 28%, market 5%. [Will Elon Musk post 320-339 tweets from December 4 to December 11, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-4-december-11-2026-320-339)
+- Yes: bot 64%, market 68%. [Will NEC win on 2026-12-10?](https://polymarket.com/market/uel-aa-nec-2026-12-10-nec)
+- Yes: bot 70%, market 78%. [Will Juventus FC win on 2026-12-10?](https://polymarket.com/market/uel-hbs-juv-2026-12-10-juv)
+- Yes: bot 89%, market 93%. [Will the price of Bitcoin be above $46,000 on December 10?](https://polymarket.com/market/bitcoin-above-46k-on-december-10-2026)
+- No: bot 8%, market 8%. [Will the price of Bitcoin be less than $46,000 on December 10?](https://polymarket.com/market/will-the-price-of-bitcoin-be-less-than-46000-on-december-10-2026)
+- No: bot 7%, market 6%. [Will Bitcoin dip to $44,000 on December 10?](https://polymarket.com/market/will-bitcoin-dip-to-44k-on-december-10-2026)
+- Yes: bot 84%, market 86%. [Will the price of Bitcoin be above $46,000 on December 11?](https://polymarket.com/market/bitcoin-above-46k-on-december-11-2026)
+- No: bot 43%, market 26%. [Will Bitcoin reach $51,000 on December 10?](https://polymarket.com/market/will-bitcoin-reach-51k-on-december-10-2026)
+- No: bot 20%, market 12%. [Will Bitcoin dip to $45,000 on December 10?](https://polymarket.com/market/will-bitcoin-dip-to-45k-on-december-10-2026)
+- No: bot 22%, market 28%. [Will Elon Musk post 340-359 tweets from December 4 to December 11, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-4-december-11-2026-340-359)
+- Yes: bot 89%, market 93%. [Next Israeli government formed by December 12, 2026?](https://polymarket.com/market/next-israeli-government-formed-by-december-12-2026)
+- No: bot 35%, market 40%. [Will GPT Astra 6.3+ be released on December 10, 2026?](https://polymarket.com/market/will-gpt-astra-6pt3-be-released-on-december-10-2026)
+- Yes: bot 84%, market 94%. [Will the price of Bitcoin be above $44,000 on December 11?](https://polymarket.com/market/bitcoin-above-44k-on-december-11-2026)
+- Yes: bot 78%, market 89%. [Will the price of Ethereum be above $1,400 on December 11?](https://polymarket.com/market/ethereum-above-1400-on-december-11-2026)
+- No: bot 34%, market 31%. [Will the price of Ethereum be above $1,500 on December 11?](https://polymarket.com/market/ethereum-above-1500-on-december-11-2026)
+- No: bot 9%, market 6%. [Will the price of Bitcoin be above $50,000 on December 11?](https://polymarket.com/market/bitcoin-above-50k-on-december-11-2026)
+- No: bot 54%, market 20%. [Will Sugiono be the next Vice President of Indonesia?](https://polymarket.com/market/will-sugiono-be-the-next-vice-president-of-indonesia)
+- No: bot 17%, market 7%. [Will Bitcoin dip to $42,000 on December 11?](https://polymarket.com/market/will-bitcoin-dip-to-42k-on-december-11-2026)
+- Yes: bot 30%, market 93%. [Will GPT Astra 6.3+ be released on December 11, 2026?](https://polymarket.com/market/will-gpt-astra-6pt3-be-released-on-december-11-2026)
+- No: bot 9%, market 8%. [Will Elon Musk post 40-64 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-40-64)
+- No: bot 30%, market 36%. [Will Fury win by KO/TKO?](https://polymarket.com/market/zuffa-fury-joshu-2026-12-11-fury-win-by-ko-tko)
+- No: bot 18%, market 6%. [Will Bitcoin dip to $43,000 on December 11?](https://polymarket.com/market/will-bitcoin-dip-to-43k-on-december-11-2026)
+- No: bot 43%, market 12%. [Will Bitcoin dip to $45,000 on December 11?](https://polymarket.com/market/will-bitcoin-dip-to-45k-on-december-11-2026)
+- No: bot 32%, market 6%. [Will Bitcoin dip to $44,000 on December 11?](https://polymarket.com/market/will-bitcoin-dip-to-44k-on-december-11-2026)
+- No: bot 30%, market 22%. [Will Elon Musk post 65-89 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-65-89)
+- Yes: bot 32%, market 86%. [Russia x Ukraine ceasefire agreement by December 31, 2026?](https://polymarket.com/market/russia-x-ukraine-ceasefire-agreement-by-december-31-2026)
+- No: bot 22%, market 11%. [Will G2 Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-g2-win-the-pgl-major-singapore-2026-1793811600000)
+
+## Practice betting with fake coins
+
+Each betting rule started with 1,000 fake coins and trades by itself, 2% of its spare coins a bet, on markets closing within 14 days. It buys at the live asking price, sells at the live bid, and pays each market's real Polymarket fee both ways. It looks at every position again on each run. A share pays 1 coin if its side wins and nothing if it loses. No real money is involved. A rule earns a say after 40 closed bets if its gain per bet is clearly above zero (a margin of 2.5 or more); its new bets are then pointed out to you.
+
+**Goal: turn 1,000 coins into 5,000 by winning bets, and in no other way.** The rules are fixed, a stake is always 2%, and a wallet that gets there stops opening new bets. "Follow the best" is a fifth wallet that copies whichever of the four rules has made the most per bet, once one has 10 closed bets and is ahead.
+
+**Referee:** 2977 practice trades replayed, 40 broke a rule:
+- Trade 933 (Market maker, 2026-12-02T07:02): counted as filled without the market trading through its price
+- Trade 1100 (Market maker, 2026-12-03T01:42): made with no real market to trade against
+- Trade 1260 (Market maker, 2026-12-03T12:43): held more than 25 positions
+- Trade 1262 (Market maker, 2026-12-03T13:19): held more than 25 positions
+- Trade 1302 (Market maker, 2026-12-03T16:16): held more than 25 positions
+- Trade 1303 (Market maker, 2026-12-03T16:16): held more than 25 positions
+- Trade 1371 (Market maker, 2026-12-03T22:32): held more than 25 positions
+- Trade 1372 (Market maker, 2026-12-03T22:53): held more than 25 positions
+- Trade 1400 (Market maker, 2026-12-04T03:08): held more than 25 positions
+- Trade 1401 (Market maker, 2026-12-04T03:08): held more than 25 positions
+- Trade 1405 (Market maker, 2026-12-04T03:26): held more than 25 positions
+- Trade 1410 (Market maker, 2026-12-04T04:08): held more than 25 positions
+- Trade 1455 (Market maker, 2026-12-04T07:41): held more than 25 positions
+- Trade 1556 (Market maker, 2026-12-04T17:39): held more than 25 positions
+- Trade 1557 (Market maker, 2026-12-04T17:45): made with no real market to trade against
+- Trade 1557 (Market maker, 2026-12-04T17:45): held more than 25 positions
+- Trade 1558 (Market maker, 2026-12-04T17:48): made with no real market to trade against
+- Trade 1558 (Market maker, 2026-12-04T17:48): held more than 25 positions
+- Trade 1614 (Market maker, 2026-12-04T20:57): held more than 25 positions
+- Trade 1615 (Market maker, 2026-12-04T20:57): held more than 25 positions
+- Trade 1616 (Market maker, 2026-12-04T21:18): held more than 25 positions
+- Trade 1629 (Market maker, 2026-12-04T22:33): held more than 25 positions
+- Trade 1630 (Market maker, 2026-12-04T22:33): held more than 25 positions
+- Trade 1631 (Market maker, 2026-12-04T22:39): held more than 25 positions
+- Trade 1634 (Market maker, 2026-12-04T22:42): held more than 25 positions
+- Trade 1655 (Market maker, 2026-12-04T23:42): held more than 25 positions
+- Trade 2146 (Market maker, 2026-12-07T18:42): made with no real market to trade against
+- Trade 2352 (Market maker, 2026-12-08T23:22): made with no real market to trade against
+- Trade 2419 (Market maker, 2026-12-09T12:23): made with no real market to trade against
+- Trade 2422 (Market maker, 2026-12-09T12:38): held more than 25 positions
+- Trade 2423 (Market maker, 2026-12-09T12:44): held more than 25 positions
+- Trade 2443 (Market maker, 2026-12-09T13:20): held more than 25 positions
+- Trade 2444 (Market maker, 2026-12-09T13:29): made with no real market to trade against
+- Trade 2444 (Market maker, 2026-12-09T13:29): held more than 25 positions
+- Trade 2705 (Market maker, 2026-12-11T03:16): made with no real market to trade against
+- Trade 2724 (Market maker, 2026-12-11T03:19): made with no real market to trade against
+- Trade 2835 (Market maker, 2026-12-11T15:11): held more than 25 positions
+- Trade 2837 (Market maker, 2026-12-11T15:35): held more than 25 positions
+- Trade 2859 (Market maker, 2026-12-11T17:53): held more than 25 positions
+- Trade 2862 (Market maker, 2026-12-11T18:26): made with no real market to trade against
+
+| Rule | Open | Closed | Won | Gain per coin staked | Margin | Spare coins | Total with open bets | Course to the goal | Earned a say |
+|---|---|---|---|---|---|---|---|---|---|
+| Back the bot | 21 | 408 | 164 | -20% | -3.9 | 141 | 185 | not on course | no |
+| Fade the bot | 25 | 211 | 155 | -10% | -2.4 | 457 | 688 | not on course | no |
+| Back the favourite | 24 | 214 | 188 | -2% | -0.7 | 622 | 932 | not on course | no |
+| Bot when very sure | 2 | 29 | 15 | -31% | -2.9 | 805 | 845 | not on course | no |
+| Bot on price markets | 11 | 251 | 114 | -8% | -1.2 | 486 | 564 | not on course | no |
+| Late favourite | 14 | 185 | 172 | -1% | -0.5 | 745 | 965 | not on course | no |
+| Follow the move | 16 | 146 | 83 | -7% | -0.7 | 580 | 761 | not on course | no |
+| Fade the move | 17 | 156 | 63 | -3% | -0.2 | 554 | 859 | not on course | no |
+| Arbitrage | 0 | 2 | 1 | -49% | -0.9 | 1,000 | 1,000 | too early to say | no |
+| Market maker | 38 | 146 | 65 | +34% | +1.8 | 676 | 975 | about 238 more bets at this rate | no |
+| Price model | 22 | 98 | 56 | +31% | +1.5 | 1,004 | 1,446 | about 203 more bets at this rate | no |
+| Weather model | 21 | 125 | 52 | -6% | -0.3 | 642 | 956 | not on course | no |
+| Follow the best | 4 | 163 | 96 | -17% | -2.8 | 564 | 580 | not on course | no |
+| Self-trained | 10 | 138 | 70 | -23% | -2.9 | 458 | 526 | not on course | no |
+| Trader | 0 | 0 | 0 | +0% | +0.0 | 1,000 | 1,000 | too early to say | no |
+
+### What the bot has taught itself
+
+The "Self-trained" wallet works this out again on every run, from every closed practice bet, with nobody choosing for it. For each kind of market it follows the rule that has made the most a bet there, once that rule has 10 closed bets on the kind and is ahead. Where no rule has made coins, it does not bet.
+
+- **economy markets:** still learning. No rule has 10 closed bets here yet (most so far: 3).
+- **election markets:** follows "Late favourite" (10 closed bets, +5% a bet).
+- **other markets:** follows "Fade the move" (63 closed bets, +6% a bet).
+- **price markets:** does not bet. The best rule so far, "Fade the move", has made -2% a bet over 81 bets.
+- **screen markets:** still learning. No rule has 10 closed bets here yet (most so far: 3).
+- **sport markets:** still learning. No rule has 10 closed bets here yet (most so far: 3).
+
+**Trader:** keeps its coins. No rule has a proven record yet (40+ closed bets, a margin of 3+, ahead in both halves), so betting would only pay fees on luck.
+
+**The lab** (Arbitrage, Market maker, Price model, Weather model): wallets that bet without the bot's forecast, every three minutes in the fast lane. Arbitrage buys only sets sure to pay more than they cost after fees, as many shares as the order book holds. The market maker's orders count as filled only when the market traded through their price. The price and weather models bet where Coinbase volatility or weather-model runs give a side 8 points more than its price. See lab.py.
+
+### Open practice positions
+
+| Rule | Side | Paid | Sells for now | Gain | Market |
+|---|---|---|---|---|---|
+| Back the bot | No | 10¢ | 2¢ | -75% | [Will Alberto Núñez Feijóo be the next Prime Minister of Spain?](https://polymarket.com/market/will-alberto-nunez-feijoo-be-the-next-prime-minister-of-spain-20260625005710103) |
+| Back the bot | No | 11¢ | 1¢ | -92% | [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15) |
+| Back the bot | No | 34¢ | 14¢ | -59% | [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130) |
+| Back the bot | No | 13¢ | 13¢ | -1% | [Will FC Barcelona win on 2026-12-12?](https://polymarket.com/market/lal-mala-bar-2026-12-12-bar) |
+| Back the bot | No | 15¢ | 0¢ | -99% | [Will Kai Cenat finish his Marvel movie marathon by December 12, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-12) |
+| Back the bot | Yes | 6¢ | 2¢ | -59% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Back the bot | Yes | 37¢ | 4¢ | -89% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Back the bot | Yes | 8¢ | 2¢ | -75% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Back the bot | Yes | 17¢ | 1¢ | -97% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Back the bot | Yes | 9¢ | 0¢ | -95% | [Will Bitcoin dip to $40,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-40k-december-7-13-2026) |
+| Back the bot | No | 53¢ | 36¢ | -34% | [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000) |
+| Back the bot | Yes | 14¢ | 2¢ | -85% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Back the bot | Yes | 7¢ | 20¢ | +181% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Back the bot | No | 35¢ | 52¢ | +50% | [Iran full airspace closure by December 15, 2026?](https://polymarket.com/market/iran-full-airspace-closure-by-december-15-2026) |
+| Back the bot | Yes | 13¢ | 0¢ | -100% | [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114) |
+| Back the bot | No | 57¢ | 62¢ | +5% | [Will Natus Vincere Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-natus-vincere-win-the-pgl-major-singapore-2026-1793811600000) |
+| Back the bot | Yes | 4¢ | 0¢ | -100% | [Will THE ONE (1win) Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-1win-win-the-pgl-major-singapore-2026-1793811600000) |
+| Back the bot | Yes | 20¢ | 22¢ | +8% | [Will the price of Ethereum be above $1,500 on December 13?](https://polymarket.com/market/ethereum-above-1500-on-december-13-2026) |
+| Back the bot | No | 46¢ | 47¢ | +1% | [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026) |
+| Back the bot | No | 36¢ | 34¢ | -7% | [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026) |
+| Back the bot | Yes | 23¢ | 20¢ | -14% | [Will Bitcoin dip to $46,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-46k-december-7-13-2026-from-december-11) |
+| Fade the bot | No | 89¢ | 99¢ | +12% | [Will Pedro Sánchez be the next Prime Minister of Spain?](https://polymarket.com/market/will-pedro-sanchez-be-the-next-prime-minister-of-spain-20260625005710096) |
+| Fade the bot | Yes | 91¢ | 97¢ | +7% | [Will Alberto Núñez Feijóo be the next Prime Minister of Spain?](https://polymarket.com/market/will-alberto-nunez-feijoo-be-the-next-prime-minister-of-spain-20260625005710103) |
+| Fade the bot | Yes | 90¢ | 97¢ | +8% | [Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?](https://polymarket.com/market/will-kuomintang-kmt-win-the-most-head-of-local-government-elections-in-the-2026-taiwan-local-elections) |
+| Fade the bot | No | 55¢ | 14¢ | -75% | [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130) |
+| Fade the bot | Yes | 90¢ | 99¢ | +10% | [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15) |
+| Fade the bot | Yes | 88¢ | 84¢ | -5% | [Will FC Barcelona win on 2026-12-12?](https://polymarket.com/market/lal-mala-bar-2026-12-12-bar) |
+| Fade the bot | No | 88¢ | 99¢ | +13% | [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12) |
+| Fade the bot | Yes | 90¢ | 98¢ | +9% | [Will Kai Cenat finish his Marvel movie marathon by December 12, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-12) |
+| Fade the bot | No | 48¢ | 0¢ | -99% | [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11) |
+| Fade the bot | No | 96¢ | 97¢ | +1% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Fade the bot | No | 64¢ | 95¢ | +49% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Fade the bot | No | 93¢ | 96¢ | +3% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Fade the bot | No | 85¢ | 99¢ | +17% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Fade the bot | No | 92¢ | 99¢ | +7% | [Will Bitcoin dip to $40,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-40k-december-7-13-2026) |
+| Fade the bot | No | 88¢ | 98¢ | +11% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Fade the bot | No | 85¢ | 36¢ | -58% | [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000) |
+| Fade the bot | No | 81¢ | 47¢ | -42% | [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026) |
+| Fade the bot | No | 92¢ | 34¢ | -63% | [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026) |
+| Fade the bot | No | 94¢ | 79¢ | -16% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Fade the bot | Yes | 44¢ | 0¢ | -100% | [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114) |
+| Fade the bot | Yes | 67¢ | 45¢ | -33% | [Iran full airspace closure by December 15, 2026?](https://polymarket.com/market/iran-full-airspace-closure-by-december-15-2026) |
+| Fade the bot | No | 87¢ | 76¢ | -13% | [Will the price of Ethereum be above $1,500 on December 13?](https://polymarket.com/market/ethereum-above-1500-on-december-13-2026) |
+| Fade the bot | Yes | 45¢ | 36¢ | -22% | [Will Natus Vincere Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-natus-vincere-win-the-pgl-major-singapore-2026-1793811600000) |
+| Fade the bot | No | 97¢ | 99¢ | +1% | [Will THE ONE (1win) Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-1win-win-the-pgl-major-singapore-2026-1793811600000) |
+| Fade the bot | Yes | 55¢ | 51¢ | -8% | [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10) |
+| Back the favourite | No | 89¢ | 99¢ | +12% | [Will Pedro Sánchez be the next Prime Minister of Spain?](https://polymarket.com/market/will-pedro-sanchez-be-the-next-prime-minister-of-spain-20260625005710096) |
+| Back the favourite | Yes | 91¢ | 97¢ | +7% | [Will Alberto Núñez Feijóo be the next Prime Minister of Spain?](https://polymarket.com/market/will-alberto-nunez-feijoo-be-the-next-prime-minister-of-spain-20260625005710103) |
+| Back the favourite | Yes | 90¢ | 97¢ | +8% | [Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?](https://polymarket.com/market/will-kuomintang-kmt-win-the-most-head-of-local-government-elections-in-the-2026-taiwan-local-elections) |
+| Back the favourite | Yes | 90¢ | 99¢ | +10% | [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15) |
+| Back the favourite | Yes | 88¢ | 84¢ | -5% | [Will FC Barcelona win on 2026-12-12?](https://polymarket.com/market/lal-mala-bar-2026-12-12-bar) |
+| Back the favourite | No | 88¢ | 99¢ | +13% | [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12) |
+| Back the favourite | Yes | 90¢ | 98¢ | +9% | [Will Kai Cenat finish his Marvel movie marathon by December 12, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-12) |
+| Back the favourite | No | 83¢ | 36¢ | -57% | [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000) |
+| Back the favourite | No | 96¢ | 97¢ | +1% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Back the favourite | No | 93¢ | 96¢ | +3% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Back the favourite | No | 84¢ | 98¢ | +16% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Back the favourite | No | 81¢ | 99¢ | +22% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Back the favourite | No | 92¢ | 99¢ | +8% | [Will Bitcoin dip to $40,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-40k-december-7-13-2026) |
+| Back the favourite | Yes | 82¢ | 84¢ | +2% | [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130) |
+| Back the favourite | Yes | 96¢ | 90¢ | -6% | [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11) |
+| Back the favourite | No | 81¢ | 95¢ | +18% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Back the favourite | No | 81¢ | 47¢ | -42% | [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026) |
+| Back the favourite | No | 92¢ | 34¢ | -63% | [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026) |
+| Back the favourite | No | 94¢ | 79¢ | -16% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Back the favourite | No | 92¢ | 99¢ | +7% | [Will THE ONE (1win) Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-1win-win-the-pgl-major-singapore-2026-1793811600000) |
+| Back the favourite | No | 86¢ | 76¢ | -12% | [Will the price of Ethereum be above $1,500 on December 13?](https://polymarket.com/market/ethereum-above-1500-on-december-13-2026) |
+| Back the favourite | No | 89¢ | 99¢ | +11% | [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114) |
+| Back the favourite | No | 83¢ | 81¢ | -3% | [Will AFC Bournemouth win on 2026-12-13?](https://polymarket.com/market/epl-ars-bou-2026-12-13-bou) |
+| Back the favourite | Yes | 96¢ | 94¢ | -2% | [Will the price of Bitcoin be above $46,000 on December 13?](https://polymarket.com/market/bitcoin-above-46k-on-december-13-2026) |
+| Bot when very sure | Yes | 86¢ | 97¢ | +13% | [Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?](https://polymarket.com/market/will-kuomintang-kmt-win-the-most-head-of-local-government-elections-in-the-2026-taiwan-local-elections) |
+| Bot when very sure | No | 87¢ | 99¢ | +14% | [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12) |
+| Bot on price markets | Yes | 6¢ | 2¢ | -59% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Bot on price markets | Yes | 37¢ | 4¢ | -89% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Bot on price markets | Yes | 8¢ | 2¢ | -75% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Bot on price markets | Yes | 17¢ | 1¢ | -97% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Bot on price markets | Yes | 9¢ | 0¢ | -95% | [Will Bitcoin dip to $40,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-40k-december-7-13-2026) |
+| Bot on price markets | Yes | 14¢ | 2¢ | -85% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Bot on price markets | Yes | 7¢ | 20¢ | +181% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Bot on price markets | Yes | 20¢ | 22¢ | +8% | [Will the price of Ethereum be above $1,500 on December 13?](https://polymarket.com/market/ethereum-above-1500-on-december-13-2026) |
+| Bot on price markets | No | 46¢ | 47¢ | +1% | [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026) |
+| Bot on price markets | No | 36¢ | 34¢ | -7% | [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026) |
+| Bot on price markets | Yes | 23¢ | 20¢ | -14% | [Will Bitcoin dip to $46,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-46k-december-7-13-2026-from-december-11) |
+| Late favourite | Yes | 92¢ | 97¢ | +6% | [Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?](https://polymarket.com/market/will-kuomintang-kmt-win-the-most-head-of-local-government-elections-in-the-2026-taiwan-local-elections) |
+| Late favourite | No | 92¢ | 99¢ | +8% | [Will Pedro Sánchez be the next Prime Minister of Spain?](https://polymarket.com/market/will-pedro-sanchez-be-the-next-prime-minister-of-spain-20260625005710096) |
+| Late favourite | Yes | 91¢ | 97¢ | +7% | [Will Alberto Núñez Feijóo be the next Prime Minister of Spain?](https://polymarket.com/market/will-alberto-nunez-feijoo-be-the-next-prime-minister-of-spain-20260625005710103) |
+| Late favourite | No | 92¢ | 99¢ | +8% | [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12) |
+| Late favourite | Yes | 96¢ | 90¢ | -6% | [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11) |
+| Late favourite | No | 92¢ | 34¢ | -63% | [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026) |
+| Late favourite | No | 98¢ | 97¢ | -1% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Late favourite | No | 95¢ | 95¢ | +0% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Late favourite | No | 98¢ | 98¢ | -0% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Late favourite | No | 99¢ | 96¢ | -3% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Late favourite | No | 91¢ | 79¢ | -13% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Late favourite | No | 98¢ | 99¢ | +1% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Late favourite | No | 94¢ | 99¢ | +5% | [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114) |
+| Late favourite | Yes | 96¢ | 94¢ | -2% | [Will the price of Bitcoin be above $46,000 on December 13?](https://polymarket.com/market/bitcoin-above-46k-on-december-13-2026) |
+| Follow the move | Yes | 90¢ | 99¢ | +10% | [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15) |
+| Follow the move | Yes | 53¢ | 84¢ | +58% | [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130) |
+| Follow the move | Yes | 99¢ | 98¢ | -0% | [Will Kai Cenat finish his Marvel movie marathon by December 12, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-12) |
+| Follow the move | Yes | 80¢ | 90¢ | +12% | [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11) |
+| Follow the move | Yes | 49¢ | 4¢ | -92% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Follow the move | Yes | 53¢ | 61¢ | +12% | [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000) |
+| Follow the move | No | 92¢ | 99¢ | +8% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Follow the move | No | 84¢ | 47¢ | -44% | [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026) |
+| Follow the move | No | 95¢ | 34¢ | -64% | [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026) |
+| Follow the move | Yes | 41¢ | 0¢ | -100% | [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114) |
+| Follow the move | No | 97¢ | 99¢ | +2% | [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12) |
+| Follow the move | Yes | 50¢ | 51¢ | +1% | [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10) |
+| Follow the move | No | 97¢ | 98¢ | +1% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Follow the move | Yes | 45¢ | 36¢ | -22% | [Will Natus Vincere Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-natus-vincere-win-the-pgl-major-singapore-2026-1793811600000) |
+| Follow the move | No | 55¢ | 52¢ | -5% | [Iran full airspace closure by December 15, 2026?](https://polymarket.com/market/iran-full-airspace-closure-by-december-15-2026) |
+| Follow the move | Yes | 21¢ | 20¢ | -6% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Fade the move | Yes | 1¢ | 0¢ | -73% | [Will Pedro Sánchez be the next Prime Minister of Spain?](https://polymarket.com/market/will-pedro-sanchez-be-the-next-prime-minister-of-spain-20260625005710096) |
+| Fade the move | No | 11¢ | 1¢ | -92% | [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15) |
+| Fade the move | No | 48¢ | 14¢ | -71% | [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130) |
+| Fade the move | No | 3¢ | 0¢ | -96% | [Will Kai Cenat finish his Marvel movie marathon by December 12, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-12) |
+| Fade the move | No | 26¢ | 0¢ | -98% | [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11) |
+| Fade the move | No | 52¢ | 95¢ | +83% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Fade the move | No | 53¢ | 36¢ | -34% | [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000) |
+| Fade the move | Yes | 9¢ | 1¢ | -93% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Fade the move | Yes | 17¢ | 52¢ | +202% | [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026) |
+| Fade the move | Yes | 6¢ | 65¢ | +969% | [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026) |
+| Fade the move | No | 60¢ | 99¢ | +64% | [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114) |
+| Fade the move | Yes | 3¢ | 0¢ | -91% | [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12) |
+| Fade the move | No | 52¢ | 47¢ | -11% | [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10) |
+| Fade the move | Yes | 3¢ | 2¢ | -34% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Fade the move | No | 57¢ | 62¢ | +5% | [Will Natus Vincere Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-natus-vincere-win-the-pgl-major-singapore-2026-1793811600000) |
+| Fade the move | Yes | 47¢ | 45¢ | -5% | [Iran full airspace closure by December 15, 2026?](https://polymarket.com/market/iran-full-airspace-closure-by-december-15-2026) |
+| Fade the move | No | 81¢ | 79¢ | -3% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Market maker | Yes | 11¢ | 36¢ | +220% | [Will Natus Vincere Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-natus-vincere-win-the-pgl-major-singapore-2026-1793811600000) |
+| Market maker | No | 89¢ | 62¢ | -31% | [Will Natus Vincere Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-natus-vincere-win-the-pgl-major-singapore-2026-1793811600000) |
+| Market maker | Yes | 49¢ | 2¢ | -95% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Market maker | No | 87¢ | not quoted | +0% | [Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m?](https://polymarket.com/market/will-avengers-doomsday-opening-weekend-box-office-be-between-360m-and-400m) |
+| Market maker | Yes | 23¢ | 1¢ | -97% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Market maker | Yes | 12¢ | not quoted | +0% | [Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m?](https://polymarket.com/market/will-avengers-doomsday-opening-weekend-box-office-be-between-360m-and-400m) |
+| Market maker | No | 76¢ | 99¢ | +31% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Market maker | Yes | 86¢ | not quoted | +0% | [Will MrBeast Gaming's next video get between 56 and 62 million views on week 1?](https://polymarket.com/market/will-mrbeast-gamings-next-video-get-56-62m-views-on-week-1-20261202) |
+| Market maker | No | 76¢ | 96¢ | +27% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Market maker | Yes | 11¢ | not quoted | +0% | [Will Ethereum dip to $1,200 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1200-december-7-13-2026) |
+| Market maker | No | 50¢ | 97¢ | +94% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Market maker | No | 13¢ | not quoted | +0% | [Will MrBeast Gaming's next video get between 56 and 62 million views on week 1?](https://polymarket.com/market/will-mrbeast-gamings-next-video-get-56-62m-views-on-week-1-20261202) |
+| Market maker | No | 61¢ | not quoted | +0% | [Will Ethereum dip to $1,400 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1400-december-7-13-2026) |
+| Market maker | Yes | 35¢ | not quoted | +0% | [Will Ethereum dip to $1,400 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1400-december-7-13-2026) |
+| Market maker | Yes | 23¢ | 2¢ | -91% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Market maker | Yes | 76¢ | 90¢ | +19% | [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11) |
+| Market maker | Yes | 15¢ | not quoted | +0% | [Will the highest temperature in Madrid be 13°C on December 12?](https://polymarket.com/market/highest-temperature-in-madrid-on-december-12-2026-13c) |
+| Market maker | No | 15¢ | not quoted | +0% | [Will the price of Bitcoin be above $44,000 on December 12?](https://polymarket.com/market/bitcoin-above-44k-on-december-12-2026) |
+| Market maker | Yes | 16¢ | 2¢ | -87% | [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026) |
+| Market maker | Yes | 38¢ | not quoted | +0% | [Will the highest temperature in Madrid be 14°C on December 12?](https://polymarket.com/market/highest-temperature-in-madrid-on-december-12-2026-14c) |
+| Market maker | No | 83¢ | not quoted | +0% | [No change in Bank of England’s interest rates after December 2026 meeting?](https://polymarket.com/market/no-change-in-bank-of-england-interest-rates-after-december-2026-meeting) |
+| Market maker | No | 76¢ | not quoted | +0% | [Will "Avengers: Doomsday" Opening Weekend Box Office be between 445m and 460m?](https://polymarket.com/market/will-avengers-doomsday-opening-weekend-box-office-be-between-445m-and-460m-higher-brackets) |
+| Market maker | No | 22¢ | 0¢ | -98% | [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11) |
+| Market maker | Yes | 16¢ | not quoted | +0% | [No change in Bank of England’s interest rates after December 2026 meeting?](https://polymarket.com/market/no-change-in-bank-of-england-interest-rates-after-december-2026-meeting) |
+| Market maker | Yes | 22¢ | not quoted | +0% | [Will "Avengers: Doomsday" Opening Weekend Box Office be between 445m and 460m?](https://polymarket.com/market/will-avengers-doomsday-opening-weekend-box-office-be-between-445m-and-460m-higher-brackets) |
+| Market maker | No | 42¢ | not quoted | +0% | [Will the price of Bitcoin be above $46,000 on December 17?](https://polymarket.com/market/bitcoin-above-46k-on-december-17-2026) |
+| Market maker | Yes | 24¢ | 61¢ | +155% | [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000) |
+| Market maker | No | 74¢ | 36¢ | -51% | [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000) |
+| Market maker | No | 89¢ | not quoted | +0% | [Will "Avengers: Doomsday" Opening Weekend Box Office be at least 505m?](https://polymarket.com/market/will-avengers-doomsday-opening-weekend-box-office-be-at-least-505m-higher-brackets) |
+| Market maker | Yes | 24¢ | not quoted | +0% | [Will Elon Musk post 115-139 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-115-139) |
+| Market maker | Yes | 38¢ | not quoted | +0% | [Will the price of Bitcoin be between $44,000 and $46,000 on December 12?](https://polymarket.com/market/will-the-price-of-bitcoin-be-between-44000-46000-on-december-12-2026) |
+| Market maker | No | 75¢ | not quoted | +0% | [Will Elon Musk post 115-139 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-115-139) |
+| Market maker | Yes | 11¢ | not quoted | +0% | [Will "Avengers: Doomsday" Opening Weekend Box Office be at least 505m?](https://polymarket.com/market/will-avengers-doomsday-opening-weekend-box-office-be-at-least-505m-higher-brackets) |
+| Market maker | No | 37¢ | not quoted | +0% | [Will MrBeast Gaming's next video get between 62 and 68 million views on week 1?](https://polymarket.com/market/will-mrbeast-gamings-next-video-get-62-68m-views-on-week-1-20261202) |
+| Market maker | No | 21¢ | not quoted | +0% | [Will Kai Cenat's Marvel marathon peak viewers be between 110,000 and 129,999?](https://polymarket.com/market/will-kai-cenat-marvel-marathon-peak-twitch-viewers-be-110000-129999-02) |
+| Market maker | No | 29¢ | not quoted | +0% | [Will Melania say "Future" 5+ times during the G20 Fostering the Future Together event?](https://polymarket.com/market/will-melania-say-future-5-times-during-the-g20-fostering-the-future-together-event) |
+| Market maker | Yes | 84¢ | not quoted | +0% | [Bank of England increases interest rates by 25 bps after December 2026 meeting?](https://polymarket.com/market/bank-of-england-increases-interest-rates-by-25-bps-after-december-2026-meeting) |
+| Market maker | No | 15¢ | not quoted | +0% | [Bank of England increases interest rates by 25 bps after December 2026 meeting?](https://polymarket.com/market/bank-of-england-increases-interest-rates-by-25-bps-after-december-2026-meeting) |
+| Price model | Yes | 23¢ | not quoted | +0% | [Will Bitcoin reach $54,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-54k-december-7-13-2026) |
+| Price model | Yes | 38¢ | 2¢ | -94% | [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026) |
+| Price model | Yes | 22¢ | not quoted | +0% | [Will Ethereum reach $1,700 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1700-december-7-13-2026) |
+| Price model | Yes | 48¢ | 2¢ | -96% | [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026) |
+| Price model | No | 83¢ | not quoted | +0% | [Will Bitcoin dip to $38,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-38k-december-7-13-2026) |
+| Price model | No | 71¢ | 99¢ | +39% | [Will Bitcoin dip to $40,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-40k-december-7-13-2026) |
+| Price model | No | 52¢ | 99¢ | +90% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Price model | No | 87¢ | not quoted | +0% | [Will Bitcoin dip to $36,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-36k-december-7-13-2026) |
+| Price model | No | 91¢ | not quoted | +0% | [Will Bitcoin dip to $34,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-34k-december-7-13-2026) |
+| Price model | No | 63¢ | not quoted | +0% | [Will XRP dip to $0.70 December 7-13?](https://polymarket.com/market/will-xrp-dip-to-0pt7-december-7-13-2026) |
+| Price model | Yes | 39¢ | 4¢ | -90% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Price model | Yes | 8¢ | not quoted | +0% | [Will Bitcoin reach $56,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-56k-december-7-13-2026) |
+| Price model | Yes | 8¢ | not quoted | +0% | [Will Bitcoin reach $58,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-58k-december-7-13-2026) |
+| Price model | Yes | 37¢ | not quoted | +0% | [Will Ethereum dip to $1,400 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1400-december-7-13-2026) |
+| Price model | No | 24¢ | 47¢ | +93% | [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026) |
+| Price model | No | 11¢ | 4¢ | -64% | [Will the price of Bitcoin be above $46,000 on December 13?](https://polymarket.com/market/bitcoin-above-46k-on-december-13-2026) |
+| Price model | Yes | 23¢ | 20¢ | -14% | [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10) |
+| Price model | No | 16¢ | not quoted | +0% | [Will the price of Bitcoin be above $44,000 on December 13?](https://polymarket.com/market/bitcoin-above-44k-on-december-13-2026) |
+| Price model | No | 23¢ | not quoted | +0% | [Will the price of Ethereum be above $1,400 on December 12?](https://polymarket.com/market/ethereum-above-1400-on-december-12-2026) |
+| Price model | No | 27¢ | not quoted | +0% | [Will the price of Ethereum be above $1,400 on December 13?](https://polymarket.com/market/ethereum-above-1400-on-december-13-2026) |
+| Price model | Yes | 10¢ | not quoted | +0% | [Will the price of Bitcoin be above $50,000 on December 13?](https://polymarket.com/market/bitcoin-above-50k-on-december-13-2026) |
+| Price model | Yes | 6¢ | not quoted | +0% | [Will the price of Ethereum be above $1,600 on December 14?](https://polymarket.com/market/ethereum-above-1600-on-december-14-2026) |
+| Weather model | No | 43¢ | not quoted | +0% | [Will the highest temperature in Miami be between 78-79°F on December 12?](https://polymarket.com/market/highest-temperature-in-miami-on-december-12-2026-78-79f) |
+| Weather model | No | 47¢ | not quoted | +0% | [Will the highest temperature in London be 12°C on December 12?](https://polymarket.com/market/highest-temperature-in-london-on-december-12-2026-12c) |
+| Weather model | Yes | 11¢ | not quoted | +0% | [Will the highest temperature in Shanghai be 12°C on December 12?](https://polymarket.com/market/highest-temperature-in-shanghai-on-december-12-2026-12c) |
+| Weather model | No | 55¢ | not quoted | +0% | [Will the highest temperature in Shanghai be 13°C on December 12?](https://polymarket.com/market/highest-temperature-in-shanghai-on-december-12-2026-13c) |
+| Weather model | No | 62¢ | not quoted | +0% | [Will the highest temperature in Shanghai be 14°C on December 12?](https://polymarket.com/market/highest-temperature-in-shanghai-on-december-12-2026-14c) |
+| Weather model | No | 61¢ | not quoted | +0% | [Will the highest temperature in Munich be 3°C on December 12?](https://polymarket.com/market/highest-temperature-in-munich-on-december-12-2026-3c) |
+| Weather model | No | 45¢ | not quoted | +0% | [Will the highest temperature in Munich be 4°C on December 12?](https://polymarket.com/market/highest-temperature-in-munich-on-december-12-2026-4c) |
+| Weather model | No | 31¢ | not quoted | +0% | [Will the highest temperature in New York City be between 48-49°F on December 12?](https://polymarket.com/market/highest-temperature-in-nyc-on-december-12-2026-48-49f) |
+| Weather model | No | 78¢ | not quoted | +0% | [Will the highest temperature in New York City be between 50-51°F on December 12?](https://polymarket.com/market/highest-temperature-in-nyc-on-december-12-2026-50-51f) |
+| Weather model | Yes | 15¢ | not quoted | +0% | [Will the highest temperature in Atlanta be between 52-53°F on December 12?](https://polymarket.com/market/highest-temperature-in-atlanta-on-december-12-2026-52-53f) |
+| Weather model | No | 50¢ | not quoted | +0% | [Will the highest temperature in Atlanta be between 54-55°F on December 12?](https://polymarket.com/market/highest-temperature-in-atlanta-on-december-12-2026-54-55f) |
+| Weather model | No | 77¢ | not quoted | +0% | [Will the highest temperature in Atlanta be between 56-57°F on December 12?](https://polymarket.com/market/highest-temperature-in-atlanta-on-december-12-2026-56-57f) |
+| Weather model | Yes | 9¢ | not quoted | +0% | [Will the highest temperature in Tokyo be 12°C on December 12?](https://polymarket.com/market/highest-temperature-in-tokyo-on-december-12-2026-12c) |
+| Weather model | No | 61¢ | not quoted | +0% | [Will the highest temperature in Tokyo be 14°C on December 12?](https://polymarket.com/market/highest-temperature-in-tokyo-on-december-12-2026-14c) |
+| Weather model | Yes | 6¢ | not quoted | +0% | [Will the highest temperature in London be 10°C on December 12?](https://polymarket.com/market/highest-temperature-in-london-on-december-12-2026-10c) |
+| Weather model | No | 60¢ | not quoted | +0% | [Will the highest temperature in London be 11°C on December 12?](https://polymarket.com/market/highest-temperature-in-london-on-december-12-2026-11c) |
+| Weather model | No | 64¢ | not quoted | +0% | [Will the highest temperature in Lucknow be 25°C on December 12?](https://polymarket.com/market/highest-temperature-in-lucknow-on-december-12-2026-25c) |
+| Weather model | Yes | 11¢ | not quoted | +0% | [Will the highest temperature in New York City be between 46-47°F on December 12?](https://polymarket.com/market/highest-temperature-in-nyc-on-december-12-2026-46-47f) |
+| Weather model | No | 57¢ | not quoted | +0% | [Will the highest temperature in Hong Kong be 21°C on December 12?](https://polymarket.com/market/highest-temperature-in-hong-kong-on-december-12-2026-21c) |
+| Weather model | Yes | 10¢ | not quoted | +0% | [Will the highest temperature in Hong Kong be 23°C on December 12?](https://polymarket.com/market/highest-temperature-in-hong-kong-on-december-12-2026-23c) |
+| Weather model | Yes | 13¢ | not quoted | +0% | [Will the highest temperature in Lucknow be 23°C on December 12?](https://polymarket.com/market/highest-temperature-in-lucknow-on-december-12-2026-23c) |
+| Follow the best | Yes | 98¢ | 97¢ | -1% | [Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?](https://polymarket.com/market/will-kuomintang-kmt-win-the-most-head-of-local-government-elections-in-the-2026-taiwan-local-elections) |
+| Follow the best | No | 13¢ | 1¢ | -93% | [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15) |
+| Follow the best | No | 72¢ | 14¢ | -81% | [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130) |
+| Follow the best | No | 3¢ | 0¢ | -96% | [Will Kai Cenat finish his Marvel movie marathon by December 12, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-12) |
+| Self-trained | Yes | 1¢ | 0¢ | -73% | [Will Pedro Sánchez be the next Prime Minister of Spain?](https://polymarket.com/market/will-pedro-sanchez-be-the-next-prime-minister-of-spain-20260625005710096) |
+| Self-trained | No | 11¢ | 1¢ | -92% | [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15) |
+| Self-trained | No | 48¢ | 14¢ | -71% | [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130) |
+| Self-trained | Yes | 97¢ | 97¢ | +0% | [Will Alberto Núñez Feijóo be the next Prime Minister of Spain?](https://polymarket.com/market/will-alberto-nunez-feijoo-be-the-next-prime-minister-of-spain-20260625005710103) |
+| Self-trained | Yes | 95¢ | 97¢ | +3% | [Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?](https://polymarket.com/market/will-kuomintang-kmt-win-the-most-head-of-local-government-elections-in-the-2026-taiwan-local-elections) |
+| Self-trained | Yes | 49¢ | 4¢ | -92% | [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026) |
+| Self-trained | No | 92¢ | 99¢ | +8% | [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026) |
+| Self-trained | No | 60¢ | 99¢ | +64% | [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114) |
+| Self-trained | Yes | 3¢ | 0¢ | -91% | [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12) |
+| Self-trained | Yes | 47¢ | 45¢ | -5% | [Iran full airspace closure by December 15, 2026?](https://polymarket.com/market/iran-full-airspace-closure-by-december-15-2026) |
+
+### Latest practice trades
+
+- 2026-12-12 15:20: Late favourite bought 16 Yes at 96¢ for 15 coins (bot 85%, bid 94¢, ask 96¢, fee 0.01). [Will the price of Bitcoin be above $46,000 on December 13?](https://polymarket.com/market/bitcoin-above-46k-on-december-13-2026)
+- 2026-12-12 15:20: Back the favourite bought 13 Yes at 96¢ for 13 coins (bot 85%, bid 94¢, ask 96¢, fee 0.01). [Will the price of Bitcoin be above $46,000 on December 13?](https://polymarket.com/market/bitcoin-above-46k-on-december-13-2026)
+- 2026-12-12 14:59: Bot on price markets bought 43 Yes at 23¢ for 10 coins (bot 37%, bid 22¢, ask 23¢, fee 0.08). [Will Bitcoin dip to $46,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-46k-december-7-13-2026-from-december-11)
+- 2026-12-12 14:59: Bot on price markets sold 21 No at 48¢ for 10 coins (bot 50%, bid 51¢, ask 52¢, fee 0.05). [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10)
+- 2026-12-12 14:59: Back the bot bought 12 Yes at 23¢ for 3 coins (bot 37%, bid 22¢, ask 23¢, fee 0.02). [Will Bitcoin dip to $46,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-46k-december-7-13-2026-from-december-11)
+- 2026-12-12 14:59: Back the bot sold 6 No at 48¢ for 3 coins (bot 50%, bid 51¢, ask 52¢, fee 0.02). [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10)
+- 2026-12-12 14:27: Fade the move bought 14 No at 81¢ for 11 coins (bot 28%, bid 19¢, ask 21¢, fee 0.02). [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10)
+- 2026-12-12 14:27: Follow the move bought 56 Yes at 21¢ for 12 coins (bot 28%, bid 19¢, ask 21¢, fee 0.09). [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10)
+- 2026-12-12 14:27: Bot on price markets bought 21 No at 46¢ for 10 coins (bot 41%, bid 54¢, ask 55¢, fee 0.05). [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10)
+- 2026-12-12 14:27: Bot on price markets bought 28 No at 36¢ for 10 coins (bot 53%, bid 64¢, ask 68¢, fee 0.06). [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026)
+- 2026-12-12 14:27: Bot on price markets bought 22 No at 46¢ for 10 coins (bot 44%, bid 54¢, ask 55¢, fee 0.06). [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026)
+- 2026-12-12 14:27: Fade the bot bought 17 Yes at 55¢ for 9 coins (bot 41%, bid 54¢, ask 55¢, fee 0.04). [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10)
+- 2026-12-12 14:27: Back the bot bought 6 No at 46¢ for 3 coins (bot 41%, bid 54¢, ask 55¢, fee 0.02). [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10)
+- 2026-12-12 14:27: Back the bot bought 8 No at 36¢ for 3 coins (bot 53%, bid 64¢, ask 68¢, fee 0.02). [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026)
+- 2026-12-12 14:27: Back the bot bought 6 No at 46¢ for 3 coins (bot 44%, bid 54¢, ask 55¢, fee 0.02). [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026)
+- 2026-12-12 14:00: Bot on price markets bought 52 Yes at 20¢ for 11 coins (bot 33%, bid 18¢, ask 20¢, fee 0.08). [Will the price of Ethereum be above $1,500 on December 13?](https://polymarket.com/market/ethereum-above-1500-on-december-13-2026)
+- 2026-12-12 14:00: Back the bot bought 15 Yes at 20¢ for 3 coins (bot 33%, bid 18¢, ask 20¢, fee 0.02). [Will the price of Ethereum be above $1,500 on December 13?](https://polymarket.com/market/ethereum-above-1500-on-december-13-2026)
+- 2026-12-12 13:31: Bot on price markets sold 47 Yes at 32¢ for 15 coins (bot 30%, bid 32¢, ask 34¢, fee 0.10). [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026)
+- 2026-12-12 13:31: Back the bot sold 15 Yes at 32¢ for 5 coins (bot 30%, bid 32¢, ask 34¢, fee 0.03). [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026)
+- 2026-12-12 12:57: Self-trained bought 20 Yes at 47¢ for 9 coins (bot 15%, bid 45¢, ask 47¢, fee 0.00). [Iran full airspace closure by December 15, 2026?](https://polymarket.com/market/iran-full-airspace-closure-by-december-15-2026)
+
+## Still open
+
+- Bot 46%, market then 44%, closes 2027-01-05. [Will Anthropic's valuation hit (HIGH) $1.75T by December 31?](https://polymarket.com/market/will-anthropics-valuation-hit-high-1pt75t-by-december-31-328)
+- Bot 57%, market then 66%, closes 2026-12-31. [Israel x Iran ceasefire continues through December 31?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-31-415)
+- Bot 12%, market then 8%, closes 2027-01-01. [Will the U.S. invade Iran before 2027?](https://polymarket.com/market/will-the-us-invade-iran-before-2027)
+- Bot 14%, market then 12%, closes 2027-01-01. [US announces end of Iranian blockade by December 31, 2026?](https://polymarket.com/market/us-announces-end-of-iranian-blockade-by-december-31-2026-20260727171803489-375-949-645-919-269-157-255-857)
+- Bot 46%, market then 34%, closes 2027-01-01. [AI bubble burst in 2026?](https://polymarket.com/market/ai-industry-downturn-by-december-31-2026-857)
+- Bot 8%, market then 9%, closes 2027-01-01. [Will Bitcoin dip to $40,000 by December 31, 2026?](https://polymarket.com/market/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959)
+- Bot 58%, market then 76%, closes 2026-12-16. [Israel x Iran ceasefire continues through December 15?](https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15)
+- Bot 97%, market then 70%, closes 2027-01-01. [Will AI solve the Riemann Hypothesis in 2026?](https://polymarket.com/market/will-ai-solve-the-riemann-hypothesis-in-2026)
+- Bot 10%, market then 6%, closes 2027-01-01. [Jensen Huang announced resignation or removal again by December 31, 2026?](https://polymarket.com/market/jensen-huang-announced-resignation-or-removal-again-by-december-31-2026)
+- Bot 12%, market then 15%, closes 2027-01-01. [Will NVIDIA be the largest company in the world by market cap on December 31?](https://polymarket.com/market/will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244)
+- Bot 86%, market then 74%, closes 2027-02-01. [Will the average Ornn H100 rental price in January 2027 be above $2.70?](https://polymarket.com/market/h100-average-rental-price-in-january-2027-above-2pt70)
+- Bot 13%, market then 10%, closes 2027-01-01. [Marco Rubio out as Secretary of State by December 31, 2026?](https://polymarket.com/market/marco-rubio-out-as-secretary-of-state-by-december-31-2026)
+- Bot 22%, market then 11%, closes 2026-11-30. [Will Pedro Sánchez be the next Prime Minister of Spain?](https://polymarket.com/market/will-pedro-sanchez-be-the-next-prime-minister-of-spain-20260625005710096)
+- Bot 45%, market then 44%, closes 2027-01-01. [Will the average Ornn H100 rental price in December 2026 be above $3.10?](https://polymarket.com/market/h100-average-rental-price-in-december-2026-above-3pt10)
+- Bot 55%, market then 90%, closes 2026-11-30. [Will Alberto Núñez Feijóo be the next Prime Minister of Spain?](https://polymarket.com/market/will-alberto-nunez-feijoo-be-the-next-prime-minister-of-spain-20260625005710103)
+- Bot 6%, market then 16%, closes 2027-01-01. [Will AI solve P versus NP in 2026?](https://polymarket.com/market/will-ai-solve-p-versus-np-in-2026)
+- Bot 35%, market then 36%, closes 2027-02-01. [Will the average Ornn H200 rental price in January 2027 be above $7.00?](https://polymarket.com/market/h200-average-rental-price-in-january-2027-above-7pt00)
+- Bot 38%, market then 56%, closes 2027-01-01. [Will the average Ornn B300 rental price in December 2026 be above $11.00?](https://polymarket.com/market/b300-average-rental-price-in-december-2026-above-11pt00)
+- Bot 24%, market then 32%, closes 2027-02-01. [Will the average Ornn B300 rental price in January 2027 be above $12.00?](https://polymarket.com/market/b300-average-rental-price-in-january-2027-above-12pt00)
+- Bot 48%, market then 56%, closes 2027-02-01. [Will the average Ornn B300 rental price in January 2027 be above $11.00?](https://polymarket.com/market/b300-average-rental-price-in-january-2027-above-11pt00)
+- Bot 79%, market then 56%, closes 2027-01-01. [Will the average Ornn H100 rental price in December 2026 be above $3.00?](https://polymarket.com/market/h100-average-rental-price-in-december-2026-above-3pt00)
+- Bot 25%, market then 26%, closes 2027-02-01. [Will the average Ornn B300 rental price in January 2027 be above $12.50?](https://polymarket.com/market/b300-average-rental-price-in-january-2027-above-12pt50)
+- Bot 63%, market then 62%, closes 2027-02-01. [Will the average Ornn H200 rental price in January 2027 be above $6.00?](https://polymarket.com/market/h200-average-rental-price-in-january-2027-above-6pt00)
+- Bot 82%, market then 64%, closes 2027-02-01. [Will the average Ornn H100 rental price in January 2027 be above $2.80?](https://polymarket.com/market/h100-average-rental-price-in-january-2027-above-2pt80)
+- Bot 41%, market then 46%, closes 2027-01-01. [Will the average Ornn B200 rental price in December 2026 be above $9.60?](https://polymarket.com/market/b200-average-rental-price-in-december-2026-above-9pt60)
+- Bot 75%, market then 93%, closes 2026-11-29. [Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?](https://polymarket.com/market/will-kuomintang-kmt-win-the-most-head-of-local-government-elections-in-the-2026-taiwan-local-elections)
+- Bot 64%, market then 56%, closes 2027-01-01. [Will the average Ornn H200 rental price in December 2026 be above $6.50?](https://polymarket.com/market/h200-average-rental-price-in-december-2026-above-6pt50)
+- Bot 72%, market then 68%, closes 2027-01-01. [Will the average Ornn B200 rental price in December 2026 be above $9.00?](https://polymarket.com/market/b200-average-rental-price-in-december-2026-above-9pt00)
+- Bot 35%, market then 44%, closes 2027-02-01. [Will the average Ornn B300 rental price in January 2027 be above $11.50?](https://polymarket.com/market/b300-average-rental-price-in-january-2027-above-11pt50)
+- Bot 72%, market then 74%, closes 2027-01-01. [Will the average Ornn H200 rental price in December 2026 be above $6.25?](https://polymarket.com/market/h200-average-rental-price-in-december-2026-above-6pt25)
+- Bot 61%, market then 60%, closes 2027-02-01. [Will the average Ornn B200 rental price in January 2027 be above $9.00?](https://polymarket.com/market/b200-average-rental-price-in-january-2027-above-9pt00)
+- Bot 28%, market then 12%, closes 2027-01-08. [Will Avengers: Doomsday be the top grossing movie of 2026?](https://polymarket.com/market/will-avengers-doomsday-be-the-top-grossing-movie-of-2026)
+- Bot 5%, market then 6%, closes 2027-01-04. [Will Dallas Cowboys win the 2026 NFC East?](https://polymarket.com/market/will-dallas-cowboys-win-the-2026-nfc-east)
+- Bot 25%, market then 26%, closes 2027-01-01. [Will the average Ornn B300 rental price in December 2026 be above $12.00?](https://polymarket.com/market/b300-average-rental-price-in-december-2026-above-12pt00)
+- Bot 94%, market then 88%, closes 2027-01-08. [Will Spider-Man: Brand New Day be the top grossing movie of 2026?](https://polymarket.com/market/will-spider-man-brand-new-day-be-the-top-grossing-movie-of-2026)
+- Bot 98%, market then 38%, closes 2027-01-01. [Kim Jong Un visits China by December 31, 2026?](https://polymarket.com/market/kim-jong-un-visits-china-by-december-31-2026)
+- Bot 34%, market then 19%, closes 2027-01-01. [Kimberly Powell announced resignation or removal by December 31, 2026?](https://polymarket.com/market/kimberly-powell-announced-resignation-or-removal-by-december-31-2026)
+- Bot 72%, market then 62%, closes 2027-01-28. [Will the Fed increase interest rates by 25 bps after the January 2027 meeting?](https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506)
+- Bot 13%, market then 30%, closes 2027-01-01. [Will the average Ornn H100 rental price in December 2026 be above $3.20?](https://polymarket.com/market/h100-average-rental-price-in-december-2026-above-3pt20)
+- Bot 70%, market then 42%, closes 2026-12-15. [US x Iran effective ceasefire continues through December 15, 2026?](https://polymarket.com/market/us-x-iran-effective-ceasefire-continues-through-december-15-20261130)
+- Bot 16%, market then 18%, closes 2027-01-01. [Pete Hegseth out as Secretary of Defense by December 31?](https://polymarket.com/market/pete-hegseth-out-as-secretary-of-defense-by-december-31)
+- Bot 11%, market then 29%, closes 2027-01-01. [Russia military action against an EU country by December 31, 2026?](https://polymarket.com/market/russia-military-action-against-eu-country-by-december-31-2026)
+- Bot 30%, market then 42%, closes 2027-01-28. [Will there be no change in Fed interest rates after the January 2027 meeting?](https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505)
+- Bot 38%, market then 46%, closes 2027-02-01. [Will the average Ornn H200 rental price in January 2027 be above $6.50?](https://polymarket.com/market/h200-average-rental-price-in-january-2027-above-6pt50)
+- Bot 8%, market then 5%, closes 2027-01-01. [Will Satoshi move any Bitcoin in 2026?](https://polymarket.com/market/will-satoshi-move-any-bitcoin-in-2026)
+- Bot 20%, market then 34%, closes 2027-01-01. [Will Bitcoin dip to $35,000 by December 31, 2026?](https://polymarket.com/market/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643)
+- Bot 70%, market then 72%, closes 2027-01-01. [Will Bitcoin dip to $40,000 in December?](https://polymarket.com/market/will-bitcoin-dip-to-40k-in-december-2026)
+- Bot 58%, market then 46%, closes 2027-02-01. [Will the average Ornn H100 rental price in January 2027 be above $2.90?](https://polymarket.com/market/h100-average-rental-price-in-january-2027-above-2pt90)
+- Bot 11%, market then 12%, closes 2027-01-01. [Will the average Ornn B200 rental price in December 2026 be above $9.40?](https://polymarket.com/market/b200-average-rental-price-in-december-2026-above-9pt40)
+- Bot 15%, market then 22%, closes 2027-01-01. [Will Ethereum dip to $1,000 by December 31, 2026?](https://polymarket.com/market/will-ethereum-dip-to-1000-by-december-31-2026-273-175)
+- Bot 24%, market then 28%, closes 2027-01-01. [Will Bitcoin dip to $35,000 in December?](https://polymarket.com/market/will-bitcoin-dip-to-35k-in-december-2026)
+- Bot 16%, market then 20%, closes 2026-12-15. [Will FURIA Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-furia-win-the-pgl-major-singapore-2026-1793811600000)
+- Bot 45%, market then 60%, closes 2027-01-01. [Will the average Ornn H100 rental price in December 2026 be above $2.90?](https://polymarket.com/market/h100-average-rental-price-in-december-2026-above-2pt90)
+- Bot 46%, market then 58%, closes 2027-03-01. [Will the average Ornn H100 rental price in February 2027 be above $2.80?](https://polymarket.com/market/h100-average-rental-price-in-february-2027-above-2pt80)
+- Bot 2%, market then 10%, closes 2027-01-01. [Tesla and SpaceX merger officially announced by December 31?](https://polymarket.com/market/tesla-and-spacex-merger-officially-announced-by-december-31)
+- Bot 2%, market then 25%, closes 2026-12-12. [Exact Score: Queens Park Rangers FC 4 - 1 Watford FC?](https://polymarket.com/market/elc-qpr-wat-2026-12-12-exact-score-4-1)
+- Bot 69%, market then 88%, closes 2026-12-12. [Will FC Barcelona win on 2026-12-12?](https://polymarket.com/market/lal-mala-bar-2026-12-12-bar)
+- Bot 4%, market then 9%, closes 2026-12-12. [Exact Score: Red Star FC 3 - 2 Grenoble Foot 38?](https://polymarket.com/market/fr2-rst-gre-2026-12-12-exact-score-3-2)
+- Bot 36%, market then 13%, closes 2026-12-13. [Government shutdown by December 12?](https://polymarket.com/market/government-shutdown-by-december-12)
+- Bot 66%, market then 88%, closes 2026-12-13. [Will Kai Cenat finish his Marvel movie marathon by December 12, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-12)
+- Bot 70%, market then 65%, closes 2026-12-12. [Will Kai Cenat finish his Marvel movie marathon by December 11, 11:59 PM ET?](https://polymarket.com/market/will-kai-cenat-finish-his-marvel-movie-marathon-by-december-11)
+- Bot 11%, market then 50%, closes 2026-12-14. [Will Bitcoin have 6 green days the week of December 7?](https://polymarket.com/market/will-bitcoin-have-6-green-days-the-week-of-december-7-2026)
+- Bot 16%, market then 6%, closes 2026-12-14. [Will Bitcoin reach $52,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-52k-december-7-13-2026)
+- Bot 56%, market then 36%, closes 2026-12-14. [Will Bitcoin dip to $44,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-44k-december-7-13-2026)
+- Bot 20%, market then 7%, closes 2026-12-14. [Will Ethereum reach $1,600 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1600-december-7-13-2026)
+- Bot 24%, market then 14%, closes 2026-12-14. [Will Ethereum dip to $1,300 December 7-13?](https://polymarket.com/market/will-ethereum-dip-to-1300-december-7-13-2026)
+- Bot 30%, market then 19%, closes 2026-12-14. [Will Bitcoin dip to $42,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-42k-december-7-13-2026)
+- Bot 22%, market then 9%, closes 2026-12-14. [Will Bitcoin dip to $40,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-40k-december-7-13-2026)
+- Bot 24%, market then 18%, closes 2026-12-12. [Will the price of Bitcoin be above $48,000 on December 12?](https://polymarket.com/market/bitcoin-above-48k-on-december-12-2026)
+- Bot 31%, market then 28%, closes 2026-12-13. [Will the price of Bitcoin be above $48,000 on December 13?](https://polymarket.com/market/bitcoin-above-48k-on-december-13-2026)
+- Bot 20%, market then 8%, closes 2026-12-14. [Will Bitcoin reach $50,000 December 7-13?](https://polymarket.com/market/will-bitcoin-reach-50k-december-7-13-2026-from-december-10)
+- Bot 18%, market then 30%, closes 2026-12-12. [Will Elon Musk post 90-114 tweets from December 10 to December 12, 2026?](https://polymarket.com/market/elon-musk-of-tweets-december-10-december-12-2026-90-114)
+- Bot 32%, market then 34%, closes 2026-12-14. [Will Ethereum reach $1,500 December 7-13?](https://polymarket.com/market/will-ethereum-reach-1500-december-7-13-2026-from-december-10)
+- Bot 12%, market then 8%, closes 2026-12-15. [Will THE ONE (1win) Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-1win-win-the-pgl-major-singapore-2026-1793811600000)
+- Bot 25%, market then 16%, closes 2026-12-13. [Will the price of Ethereum be above $1,500 on December 13?](https://polymarket.com/market/ethereum-above-1500-on-december-13-2026)
+- Bot 15%, market then 67%, closes 2026-12-16. [Iran full airspace closure by December 15, 2026?](https://polymarket.com/market/iran-full-airspace-closure-by-december-15-2026)
+- Bot 21%, market then 18%, closes 2026-12-13. [Will AFC Bournemouth win on 2026-12-13?](https://polymarket.com/market/epl-ars-bou-2026-12-13-bou)
+- Bot 25%, market then 68%, closes 2027-01-01. [Iran full airspace closure by December 31?](https://polymarket.com/market/iran-full-airspace-closure-by-december-31-20260727170429885)
+- Bot 30%, market then 31%, closes 2026-12-15. [Will Natus Vincere Win the PGL Major Singapore 2026?](https://polymarket.com/market/will-natus-vincere-win-the-pgl-major-singapore-2026-1793811600000)
+- Bot 15%, market then 9%, closes 2027-01-01. [Russia x Ukraine ceasefire by December 31, 2026?](https://polymarket.com/market/russia-x-ukraine-ceasefire-by-december-31-2026)
+- Bot 37%, market then 20%, closes 2026-12-14. [Will Bitcoin dip to $46,000 December 7-13?](https://polymarket.com/market/will-bitcoin-dip-to-46k-december-7-13-2026-from-december-11)
+- Bot 85%, market then 95%, closes 2026-12-13. [Will the price of Bitcoin be above $46,000 on December 13?](https://polymarket.com/market/bitcoin-above-46k-on-december-13-2026)
